@@ -10,3 +10,9 @@ Install and load _supeRbaits_ by the following command:
 install_github("BelenJM/supeRbaits")
 library(supeRbaits)
 ```
+
+If everything is ok, when you load supeRbaits, the following message appears:
+```
+> library(supeRbaits)
+Welcome to supeRbaits!
+```
