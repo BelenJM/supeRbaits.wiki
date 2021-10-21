@@ -4,5 +4,5 @@
 * Installation
 * Input data
 * Output data
-* Options
+* [Options](https://github.com/BelenJM/supeRbaits/wiki/Options)
 * Tutorial
