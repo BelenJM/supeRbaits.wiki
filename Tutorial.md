@@ -25,7 +25,7 @@ Before we proceed, some clarifications. With the _n_ option, you can specify the
 ```
 do_baits(n=10000, database = "name_reference_genome")
 ```
-In our example, those 23 LG will thus be supeRbaits' sequences over which supeRbaits will distribute the 10000 baits we want to create. 
+In our example, those 23 LG will thus be supeRbaits' sequences over which _supeRbaits_ will distribute the 10000 baits we want to create. 
 
 If we want to establish the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. 
 ```
@@ -37,9 +37,13 @@ You can also specify a number of baits to generate per sequence (_n.per.seq_). Y
 do_baits(n.per.seq=100, database = "name_reference_genome")
 ```
 
-Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, supeRbaits could complain (or more importantly, your computer may crash!).
- 
-## Making different bait sets
+Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
+
+## First look at the output
+
+_supeRbaits_ provides an output with the bait number and the bait type, that will let you know if the designed sequence is a “random”, “target” or “region” bait. For now, all the baits we have generated are under the category "random", because we have not used the other arguments for exclusion or desired areas. The output of _supeRbaits_ is a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (_bait_seq_size_); counts of each nucleotide type (_no_A_; _no_T_; _no_G_; _no_C_), unknown bases (_no_UNK_), counts of AT (_no_AT_) or GC (_no_GC_) and percentage of GC content (_pGC_).
+
+## Generating different bait sets
 
 ## Playing with the tiling
 
