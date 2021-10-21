@@ -20,20 +20,24 @@ Check that you have the input files in the right format (see [here](https://gith
 
 _do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can use to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). For this tutorial, we will be using one of the examples of datasets described in the [manuscript](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits). You can download these dataset examples from here. We will use the reference genome of the Atlantic cod ([Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#Sec40)) to design our baits.
 
-Before we proceed, some clarifications. With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in supeRbaits terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the reference genome of the Atlantic cod), the database consists on 23 linkage groups (LG). Note that when you assign _n.per.seq_, you are telling supeRbaits to generate _n_ number of baits that will be distributed around the sequences proportionally to the sequences’ size. In our example, those 23 LG will thus be supeRbaits' sequences over which supeRbaits will distribute the 10000 baits we want to create. 
-
-This is done by:
-```
-do_baits(n=10000, n.per.seq=100, database = "name_reference_genome")
+Before we proceed, some clarifications. With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in supeRbaits terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the reference genome of the Atlantic cod), the database consists on 23 linkage groups (LG). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 ```
+do_baits(n=10000, database = "name_reference_genome")
+```
+In our example, those 23 LG will thus be supeRbaits' sequences over which supeRbaits will distribute the 10000 baits we want to create. 
 
+If we want to establish the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. 
+```
+do_baits(n=10000, min.per.seq=50, database = "name_reference_genome")
+```
+
+You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultanously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
+```
+do_baits(n.per.seq=100, database = "name_reference_genome")
+```
 
 Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, supeRbaits could complain (or more importantly, your computer may crash!).
-
-The argument n.per.seq indicates the number of baits that the user wants to include in each of the sequences of the FASTA input file, i.e. chromosome or alike. When possible, this argument will generate the same number of baits to all sequences. The argument min.per.seq will establish the minimum number of baits to be placed per each of those sequences. The default is 1.
-
-Note: You cannot use n and n.per.seq simultaneously.
  
 ## Making different bait sets
 
