@@ -1,7 +1,7 @@
 **Article:** https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits
 
 **Documentation:**
-* Installation
+* [Installation](https://github.com/BelenJM/supeRbaits/wiki/Installation)
 * Input data
 * Output data
 * [Options](https://github.com/BelenJM/supeRbaits/wiki/Options)
