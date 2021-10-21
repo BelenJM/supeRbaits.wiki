@@ -2,7 +2,7 @@
 
 **Documentation:**
 * [Installation](https://github.com/BelenJM/supeRbaits/wiki/Installation)
-* [Input data](https://github.com/BelenJM/supeRbaits/wiki/Input-data)
+* [Input data](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data)
 * [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Options](https://github.com/BelenJM/supeRbaits/wiki/Options)
 * [Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial)
