@@ -45,7 +45,10 @@ _supeRbaits_ provides an output with the bait number and the bait type, that wil
 
 ## Generating different bait sets
 
-## Playing with the tiling
+## Playing with the tiling and the proportion of baits
+Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area. For specific regions or targets that you are interested in (_i.e._ regions: specific areas of the genome that we really want to include in our bait set because of their high interest for the study; targets: typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database), you have the opportunity to include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest). You can also define the proportion of baits from the total baits (_n_) that you want to be designed in these regions/targets, using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
+
+If you want to use this option, you need to provide an input file for the argument regions. The input file corresponds to three columns of a BED file, i.e. Chromosome_name \t start_bp \t end_bp\n
 
 ## Filtering for GC content
 
