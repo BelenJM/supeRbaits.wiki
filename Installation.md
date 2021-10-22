@@ -1,4 +1,6 @@
-First, install the _remotes_ package to allow installing the package from GitHub repository:
+_supeRbaits_ is a R-package, which means that you need to have R installed in your computer. For more information about how to install R, you can find more information [here](https://www.r-project.org/). 
+
+With R installed in your computer, you can now install the package. To do this, first install the _remotes_ package to allow installing the package from GitHub repository:
 ```
 install.packages("remotes", repos = "http://cran.us.r-project.org")
 library("remotes")
