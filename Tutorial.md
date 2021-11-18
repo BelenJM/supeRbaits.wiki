@@ -83,6 +83,7 @@ baits_salmon2 <- do_baits(n=10000,database = "example_data/ICSASG_v2_tutorial.fa
 ```
 Note that the baits that will fall within the exclusions' areas won't be store under "$excluded_baits".
 
+## Generating the bait set including areas or points of interest
 If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ too. In this case, we can specify how many or in what proportion from the total number of baits we want the baits that fall within the targets' area. For example, say we want to generate 50% of baits within targets, and 50% of random baits, we'll use _supeRbaits_ like this:
 ```
 baits_salmon3 <- do_baits(n=10000,database = "example_data/ICSASG_v2_tutorial.fa", 
