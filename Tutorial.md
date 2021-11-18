@@ -51,8 +51,7 @@ do_baits(n.per.seq=100, database = "ICSASG_v2_tutorial.fa")
 Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
 
 ## First look at the output
-
-_supeRbaits_ provides an output with the bait number and the bait type, that will let you know if the designed sequence is a “random”, “target” or “region” bait. For now, all the baits we have generated are under the category "random", because we have not used the other arguments for exclusion or desired areas. The output of _supeRbaits_ is a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (_bait_seq_size_); counts of each nucleotide type (_no_A_; _no_T_; _no_G_; _no_C_), unknown bases (_no_UNK_), counts of AT (_no_AT_) or GC (_no_GC_) and percentage of GC content (_pGC_).
+supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from supeRbaits under a specific name, and then you can manipulate it and see the different parts: baits, excluded_baits and input.summary:
 
 To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_:
 ```
@@ -64,7 +63,9 @@ hello_baits$baits
 hello_baits$excluded_baits
 hello_baits$input.summary
 ```
-The output stored under "$baits" contains the characteristics of each bait per sequence/chromosome/scaffold. Under "$excluded_baits" one can find a list of the baits that have been discarded (due to the thresholds we have set, e.g. GC content, see below). Under "$input.summary" it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait). 
+The output stored under "$baits" contains the characteristics of each bait per sequence/chromosome/scaffold. Under "$excluded_baits" one can find a list of the baits that have been discarded (due to the thresholds we have set, e.g. GC content, see below). Under "$baits" one can access the baits that have been generated under each sequence/chromosome/scaffold. If regions or targets have been specified, we would be able to see the type of bait for each bait (e.g. if it is a “random”, “target” or “region” bait); otherwise, all the baits will appear under the category "random". The output of "$baits" also contains a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); counts of each nucleotide type (no_A; no_T; no_G; no_C), unknown bases (no_UNK), counts of AT (no_AT) or GC (no_GC) and percentage of GC content (pGC).
+
+Under "$input.summary" it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait).
 
 ## Filtering for GC content
 
