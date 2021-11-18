@@ -51,9 +51,7 @@ do_baits(n.per.seq=100, database = "ICSASG_v2_tutorial.fa")
 Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
 
 ## First look at the output
-supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from supeRbaits under a specific name, and then you can manipulate it and see the different parts: baits, excluded_baits and input.summary:
-
-To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_:
+supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
 ```
 # we store the output under the name "hello_baits"
 hello_baits <- do_baits(n.per.seq=100, database = "ICSASG_v2_tutorial.fa")
