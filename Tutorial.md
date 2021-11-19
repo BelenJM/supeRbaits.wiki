@@ -152,16 +152,6 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. 
 
-To install blast+:
-* If you are using Linux, you can install the package following [these steps](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.)
-* For Windows, first install the software from [the link above](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.). Once that's done, you need to make sure that R finds the executable. You do this by first locating the path to the executable "blastn" in your own system (e.g. C:\Program Files\NCBI\blast-2.12.0+\bin), and then include the path in R by using:
-
-```
-Sys.setenv(PATH = paste(Sys.getenv("PATH"), "C:/Program Files/NCBI/blast-2.12.0+/bin", sep= .Platform$path.sep))
-```
-
-If the path is not correct, or blast+ is not correctly installed, _supeRbaits_ will notify you something like "Error: Executable for makeblastdb not found! Please make sure that the software is correctly installed and, if necessary, path variables are set." when trying to run _blast_baits()_
-
 Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
 
 ```
