@@ -1,3 +1,4 @@
+## Installing the R-package:
 _supeRbaits_ is a R-package, which means that you need to have R installed in your computer. For more information about how to install R, you can find more information [here](https://www.r-project.org/). 
 
 With R installed in your computer, you can now install _supeRbaits_. To do this, first install the _remotes_ package to allow installing the package from GitHub repository:
@@ -18,6 +19,8 @@ If everything is ok, when you load supeRbaits, the following message appears:
 > library(supeRbaits)
 Welcome to supeRbaits!
 ```
+
+## Installing the software blast+ to use _blast_baits()_
 
 One of the functions of supeRbaits is _blast_baits()_ which allows the user to blast the baits against the reference (or other database). If you want to use this function, you first need to have the software blast+ installed in your laptop/system. To do this, you need to install the software from [here]((ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.). After you have installed the software:
 
