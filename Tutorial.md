@@ -147,3 +147,50 @@ baits_salmon_1 <- do_baits(n=10000,database = "example_data/ICSASG_v2_tutorial.f
 ```
 
 Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area. For specific regions or targets that you are interested in (_i.e._ regions: specific areas of the genome that we really want to include in our bait set because of their high interest for the study; targets: typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database), you have the opportunity to include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
+
+## Blasting your baits
+
+The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. 
+
+To install blast+:
+* If you are using Linux, you can install the package following [these steps](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.)
+* For Windows, first install the software from [the link above](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.). Once that's done, you need to make sure that R finds the executable. You do this by first locating the path to the executable "blastn" in your own system (e.g. C:\Program Files\NCBI\blast-2.12.0+\bin), and then include the path in R by using:
+
+```
+Sys.setenv(PATH = paste(Sys.getenv("PATH"), "C:/Program Files/NCBI/blast-2.12.0+/bin", sep= .Platform$path.sep))
+```
+
+If the path is not correct, or blast+ is not correctly installed, _supeRbaits_ will notify you something like "Error: Executable for makeblastdb not found! Please make sure that the software is correctly installed and, if necessary, path variables are set." when trying to run _blast_baits()_
+
+Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
+
+```
+blastn [-h] [-help] [-import_search_strategy filename]
+    [-export_search_strategy filename] [-task task_name] 
+    [-dbsize num_letters] [-gilist filename] [-seqidlist filename]
+    [-negative_gilist filename] [-negative_seqidlist filename]
+    [-taxids taxids] [-negative_taxids taxids] [-taxidlist filename]
+    [-negative_taxidlist filename] [-entrez_query entrez_query]
+    [-db_soft_mask filtering_algorithm] [-db_hard_mask filtering_algorithm]
+    [-subject subject_input_file] [-subject_loc range] 
+    [-evalue evalue] [-word_size int_value]
+    [-gapopen open_penalty] [-gapextend extend_penalty]
+    [-perc_identity float_value] [-qcov_hsp_perc float_value]
+    [-max_hsps int_value] [-xdrop_ungap float_value] [-xdrop_gap float_value]
+    [-xdrop_gap_final float_value] [-searchsp int_value]
+    [-sum_stats bool_value] [-penalty penalty] [-reward reward] [-no_greedy]
+    [-min_raw_gapped_score int_value] [-template_type type]
+    [-template_length int_value] [-dust DUST_options]
+    [-filtering_db filtering_database]
+    [-window_masker_taxid window_masker_taxid]
+    [-window_masker_db window_masker_db] [-soft_masking soft_masking]
+    [-ungapped] [-culling_limit int_value] [-best_hit_overhang float_value]
+    [-best_hit_score_edge float_value] [-subject_besthit]
+    [-window_size int_value] [-off_diagonal_range int_value]
+    [-use_index boolean] [-index_name string] [-lcase_masking]
+    [-query_loc range] [-strand strand] [-parse_deflines] 
+    [-show_gis] [-num_descriptions int_value] [-num_alignments int_value]
+    [-line_length line_length] [-html] [-sorthits sort_hits]
+    [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
+    [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
+```
