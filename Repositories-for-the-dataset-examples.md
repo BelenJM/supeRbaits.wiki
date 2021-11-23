@@ -11,6 +11,7 @@ Here you can find the references where to download the datasets where we extract
 > > -SNPs previously applied for population genetic studies in our lab (Therkildsen et al., 2013); 
 > 2. Genes of interest or regions with known Quantitative Trait Loci (QTL): 
 > > -List of regions identified as related to parasite-driven evolution in Atlantic salmon (Zueva et al., 2014)
+
 > > -Genes related to survival in the wild (Besnier et al., 2015)
 
 ## Atlantic cod
