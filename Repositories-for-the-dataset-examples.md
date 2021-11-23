@@ -2,8 +2,8 @@ Here you can find the datasets and articles where we extracted the resources to 
 
 ## Atlantic salmon
 
-* Reference genome:
-* Areas of exclusion:
+* Reference genome can be found at [Lien et al., 2016](https://www.nature.com/articles/nature17164) and downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/). 
+* Areas of exclusion: the RepeatMasker file can be downloaded from 
 *
 
 ## Atlantic cod
