@@ -22,7 +22,8 @@ Here you can find the references where to download the datasets where we found t
 
 * Regions of interest: 
 > -Inversions: We extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). [Barth et al., 2019](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.15010) provides a summary of the location of the four inversions (_i.e._ extracted from the paper: "LG01: positions 9,114,741–26,192,386; LG02: positions 18,609,260–23,660,985; LG07: positions 13,622,710–23,019,113; LG12 positions: 426,531–13,445,150").
-> -Genes: 
+
+> -Genes: TBC 
 
 * Points of interest: SNPs
 > - We downloaded the datasets e.g. from [Moen et al., 2008](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-9-18) and [Nielsen et al., 2009](https://bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-9-276)
