@@ -1,0 +1,1 @@
+For questions regarding _supeRbaits_'s use or development, contact us through GitHub. If you would like to cite supeRbaits, please refer to its main publication.
