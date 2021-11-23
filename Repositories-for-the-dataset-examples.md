@@ -3,7 +3,9 @@ Here you can find the references where to download the datasets where we extract
 ## Atlantic salmon
 
 * Reference genome can be found at [Lien et al., 2016](https://www.nature.com/articles/nature17164) and downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/). 
-* Areas of exclusion: the RepeatMasker file can be downloaded from 
+
+* Areas of exclusion: the RepeatMasker file can be downloaded from [NCBI](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/233/375/GCA_000233375.4_ICSASG_v2/), file name "GCA_000233375.4_ICSASG_v2_rm.out.gz". We downloaded it on November 2016. From this file we extracted the chromosome name (column 6), position_Begin and position_End (columns 7 and 8) within the chromosome and saved it for further use. 
+
 * Areas of interest:
 > 1. Single Nucleotide Polymorphisms of interest (SNPs) from published SNP panels: 
 > > -SNP chips: these can be downloaded from Hubert et al.(2010) and Moen et al. (2008) 
