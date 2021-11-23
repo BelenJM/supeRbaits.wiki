@@ -1,6 +1,6 @@
 ## Introduction
 
-This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. 
+This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. We have included an example dataset from a "real" example to follow the tutorial. 
 
 ## Getting help
 
