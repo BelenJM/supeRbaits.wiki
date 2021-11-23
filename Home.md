@@ -12,5 +12,5 @@ The Wiki Page of _supeRbaits_ contains:
 * [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial)
 
-The latest supeRbaits code is available on [GitHub](https://github.com/BelenJM/supeRbaits).
+The latest _supeRbaits_ code is available on [GitHub](https://github.com/BelenJM/supeRbaits).
 
