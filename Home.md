@@ -7,9 +7,9 @@ _supeRbaits_ is a R-package that allows researchers and practicioners to design 
 This is the Wiki Page of the R-package, which contains:
 
 * [Installation](https://github.com/BelenJM/supeRbaits/wiki/Installation)
-* [Input data](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data)
-* [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Options](https://github.com/BelenJM/supeRbaits/wiki/Options)
+* [Input data](https://github.com/BelenJM/supeRbaits/wiki/Types-of-input-data)
+* [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial)
 
 The latest supeRbaits code is available on [GitHub](https://github.com/BelenJM/supeRbaits).
