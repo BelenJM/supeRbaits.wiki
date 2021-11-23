@@ -11,7 +11,7 @@ Here you can find the references where to download the datasets where we found t
 
 > -Genes related to survival in the wild ([Besnier et al., 2015](https://www.nature.com/articles/hdy201515))
 
-* Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from published SNP panels: 
+* Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from: 
 > -SNP chip can be downloaded from [Hubert et al.(2010)](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191)
 
 * Random areas: baits on this category were designed using the whole-genome excluding the masked regions.
@@ -23,13 +23,15 @@ Here you can find the references where to download the datasets where we found t
 * Areas of exclusion: we used the repeat dataset published as part of [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#) and downloaded from [here](https://figshare.com/articles/dataset/Transcript_and_genome_assemblies_of_Atlantic_cod/3408247). In particular, we used the "gadMor2_annotation_complete.gff" file, where we selected all with "repeatmasker" and "repeatrunner" to identify all the repeats masked by MAKER based on a RepeatModeler library, plus all sequences in RepBase. 
 
 * Regions of interest: 
-> -Inversions: We extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). [Barth et al., 2019](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.15010) provides a summary of the location of the four inversions (_i.e._ extracted from the paper: "LG01: positions 9,114,741–26,192,386; LG02: positions 18,609,260–23,660,985; LG07: positions 13,622,710–23,019,113; LG12 positions: 426,531–13,445,150").
+> -Inversions: We extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). [Barth et al., 2019](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.15010) provides a summary of the location of the four inversions (_i.e._ extracted from the paper: "LG01: positions 9,114,741–26,192,386; LG02: positions 18,609,260–23,660,985; LG07: positions 13,622,710–23,019,113; LG12 positions: 426,531–13,445,150"). 
 
 > -Genes: gene regions within the inversions in Linkage Groups (LG) 01 [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592) and LG02, LG07 and LG12 (published in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3)).
 
 
 * Points of interest: 
-> - We downloaded the SNP datasets e.g. from [Moen et al., 2008](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-9-18) and [Nielsen et al., 2009](https://bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-9-276)
+> - We downloaded the SNP datasets e.g. from [Moen et al., 2008](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-9-18) and [Hubert et al.](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191). We filtered the datasets following [Hemmer-Hansen et al., 2013](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.12284). We also included SNPs from [Therkildsen et al., 2013](https://onlinelibrary.wiley.com/doi/full/10.1111/eva.12055).  
+> - SNPs related to salinity which can be found in [Berg et al., 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4494048/) 
+> - Sex-related locus SNPs described in [Star et al., 2016](https://www.nature.com/articles/srep31235).
 
 * Random areas: these were designed using the inversion areas (see above) and the rest of the genome excluding the masked areas referred before.
 
@@ -42,6 +44,6 @@ Here you can find the references where to download the datasets where we found t
 > - Regions with previously designed baits ([Manuzzi et al., 2021](https://assets.researchsquare.com/files/rs-334053/v1/dcb9de23-7377-42b6-a56a-abed5d0dcfd8.pdf?c=1631879705)).
 
 * Points of interest: 
-> - Regions containing previously identified SNPs (Manuzzi et al., 2021); 
+> - Regions containing previously identified SNPs in [Manuzzi et al., 2021](https://assets.researchsquare.com/files/rs-334053/v1/dcb9de23-7377-42b6-a56a-abed5d0dcfd8.pdf?c=1631879705); 
 
 * Random areas: these were designed using contigs larger than 200 bp.
