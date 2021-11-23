@@ -2,7 +2,7 @@ Quick overview and description of the options that can be used within the toolbo
 
 _supeRbaits_ contain two functions: _do_baits()_ and _blast_baits()_
 
-## Function _do_baits()_
+## _do_baits()_
 
 The arguments for _do_baits()_ are:
 | Argument     | Description |
@@ -24,7 +24,7 @@ The arguments for _do_baits()_ are:
 | _gc_ | Wished range of the proportion of the nucleotides G and C within the bait area     |
 | _force_ | Option to request a very large number of baits to be generated     |
 
-## Function _blast_baits()_
+## _blast_baits()_
 
 The arguments for _blast_baits()_ are:
 | Argument     | Description |
