@@ -7,6 +7,7 @@ Here you can find the references where to download the datasets where we extract
 * Areas of interest:
 > 1. Single Nucleotide Polymorphisms of interest (SNPs) from published SNP panels: 
 > > -SNP chips: these can be downloaded from Hubert et al.(2010) and Moen et al. (2008) 
+
 > > -SNPs previously applied for population genetic studies in our lab (Therkildsen et al., 2013); 
 > 2. Genes of interest or regions with known Quantitative Trait Loci (QTL): 
 > > -List of regions identified as related to parasite-driven evolution in Atlantic salmon (Zueva et al., 2014)
