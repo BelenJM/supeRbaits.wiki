@@ -18,9 +18,9 @@ Here you can find the references where to download the datasets where we extract
 
 ## Atlantic cod
 
-* Reference genome:
-* Areas of exclusion:
-* Regions of interest: four known inversions in Atlantic cod that characterize the different ecotypes (Barney et al., 2017; Kirubakaran et al., 2016). 
+* Reference genome: we downloaded the latest reference genome of the species from [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#)
+* Areas of exclusion: we used the repeat dataset published as part of [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#) and downloaded from [here](https://figshare.com/articles/dataset/Transcript_and_genome_assemblies_of_Atlantic_cod/3408247).
+* Regions of interest: we extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016] (https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). 
 
 ## Tiger shark
 
