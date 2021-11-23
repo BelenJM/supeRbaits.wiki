@@ -1,3 +1,7 @@
+![](https://github.com/BelenJM/supeRbaits/blob/master/figure2.pdf)
+
+
+
 **Article:** https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits
 
 **Documentation:**
@@ -6,3 +10,6 @@
 * [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Options](https://github.com/BelenJM/supeRbaits/wiki/Options)
 * [Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial)
+
+The latest supeRbaits code is available on [GitHub](https://github.com/BelenJM/supeRbaits).
+
