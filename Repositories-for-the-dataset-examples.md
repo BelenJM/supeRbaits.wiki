@@ -12,7 +12,7 @@ Here you can find the references where to download the datasets where we found t
 > -Genes related to survival in the wild ([Besnier et al., 2015](https://www.nature.com/articles/hdy201515))
 
 * Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from: 
-> -SNP chip can be downloaded from [Hubert et al.(2010)](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191)
+> -SNP chip can be downloaded from [Karlsson et al.(2011)](https://onlinelibrary.wiley.com/doi/10.1111/j.1755-0998.2010.02959.x)
 
 * Random areas: baits on this category were designed using the whole-genome excluding the masked regions.
 
