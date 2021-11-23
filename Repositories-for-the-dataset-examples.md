@@ -46,4 +46,4 @@ Here you can find the references where to download the datasets where we found t
 * Points of interest: 
 > - Regions containing previously identified SNPs in [Manuzzi et al., 2021](https://assets.researchsquare.com/files/rs-334053/v1/dcb9de23-7377-42b6-a56a-abed5d0dcfd8.pdf?c=1631879705); 
 
-* Random areas: these were designed using contigs larger than 200 bp.
+* Random areas: baits falling on these areas were designed using contigs larger than 200 bp.
