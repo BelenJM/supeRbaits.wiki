@@ -1,4 +1,4 @@
-Here you can find the references where to download the datasets where we extracted the resources to create the regions/areas of interest/exclusion for the three species used in [our study](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits?commit=2a87565550bd33cf57781798e19ae5b83dcfa1af):
+Here you can find the references where to download the datasets where we found the resources to create the regions/areas of interest/exclusion for the three species used in [our study](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits?commit=2a87565550bd33cf57781798e19ae5b83dcfa1af):
 
 ## Atlantic salmon
 
@@ -7,30 +7,36 @@ Here you can find the references where to download the datasets where we extract
 * Areas of exclusion: the RepeatMasker file can be downloaded from [NCBI](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/233/375/GCA_000233375.4_ICSASG_v2/), file name "GCA_000233375.4_ICSASG_v2_rm.out.gz". We downloaded it on November 2016. From this file we extracted the chromosome name (column 6), position_Begin and position_End (columns 7 and 8) within the chromosome and saved it for further use. 
 
 * Regions of interest: these were genes of interest or regions with known Quantitative Trait Loci (QTL): 
-> -List of regions identified as related to parasite-driven evolution in Atlantic salmon (Zueva et al., 2014)
+> -List of regions identified as related to parasite-driven evolution in Atlantic salmon ([Zueva et al., 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0091672)).
 
-> -Genes related to survival in the wild (Besnier et al., 2015)
+> -Genes related to survival in the wild ([Besnier et al., 2015](https://www.nature.com/articles/hdy201515))
 
 * Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from published SNP panels: 
-> -SNP chips: these can be downloaded from Hubert et al.(2010) and Moen et al. (2008) 
-
-> -SNPs previously applied for population genetic studies in our lab (Therkildsen et al., 2013); 
+> -SNP chip can be downloaded from [Hubert et al.(2010)](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191)
 
 ## Atlantic cod
 
 * Reference genome: we downloaded the latest reference genome of the species from [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#)
 
-* Areas of exclusion: we used the repeat dataset published as part of [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#) and downloaded from [here](https://figshare.com/articles/dataset/Transcript_and_genome_assemblies_of_Atlantic_cod/3408247).
+* Areas of exclusion: we used the repeat dataset published as part of [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#) and downloaded from [here](https://figshare.com/articles/dataset/Transcript_and_genome_assemblies_of_Atlantic_cod/3408247). In particular, we used the "gadMor2_annotation_complete.gff" file, where we selected all with "repeatmasker" and "repeatrunner" to identify all the repeats masked by MAKER based on a RepeatModeler library, plus all sequences in RepBase. 
 
 * Regions of interest: 
-> 1. Inversions: We extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). [Barth et al., 2019](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.15010) provides a summary of the location of the four inversions (_i.e._ extracted from the paper: "LG01: positions 9,114,741–26,192,386; LG02: positions 18,609,260–23,660,985; LG07: positions 13,622,710–23,019,113; LG12 positions: 426,531–13,445,150").
-> 2. Genes: 
+> -Inversions: We extracted the positions (beginning and end) of the four known inversions in Atlantic cod that characterize the different ecotypes. We found this information in [Barney et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-017-3660-3) and [Kirubakaran et al., 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.13592). [Barth et al., 2019](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.15010) provides a summary of the location of the four inversions (_i.e._ extracted from the paper: "LG01: positions 9,114,741–26,192,386; LG02: positions 18,609,260–23,660,985; LG07: positions 13,622,710–23,019,113; LG12 positions: 426,531–13,445,150").
+> -Genes: 
 
 *Points of interest: SNPs
-> cc
+> - We downloaded the datasets e.g. from [Moen et al., 2008](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-9-18) and [Nielsen et al., 2009](https://bmcecolevol.biomedcentral.com/articles/10.1186/1471-2148-9-276)
+
+* Random areas: these were designed using the inversion areas (see above) and the rest of the genome excluding the masked areas referred before.
 
 ## Tiger shark
 
-* Transcriptome: we used the transcriptome kindly provided by the authors of this study.
-* Areas of interest:
+* Transcriptome: we used the transcriptome kindly provided by the authors of [Swift et al., 2016](https://pubmed.ncbi.nlm.nih.gov/27296413/).
+
+* Areas of interest: 
+> - Regions containing genes of interest, selected based on the annotation of the transcriptome in Blast2Go ([Conesa et al. 2005](https://pubmed.ncbi.nlm.nih.gov/16081474/)); 
+> - Regions with previously designed baits ([Manuzzi et al., 2021](https://assets.researchsquare.com/files/rs-334053/v1/dcb9de23-7377-42b6-a56a-abed5d0dcfd8.pdf?c=1631879705)).
+
+* Points of interest: regions containing previously identified SNPs (Manuzzi et al., 2021); 
+
 * Regions of interest: Genes 
