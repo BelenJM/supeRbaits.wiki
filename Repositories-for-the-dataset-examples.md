@@ -14,6 +14,8 @@ Here you can find the references where to download the datasets where we found t
 * Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from published SNP panels: 
 > -SNP chip can be downloaded from [Hubert et al.(2010)](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191)
 
+* Random areas: baits on this category were designed using the whole-genome excluding the masked regions.
+
 ## Atlantic cod
 
 * Reference genome: we downloaded the latest reference genome of the species from [Tørresen et al., 2017](https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-016-3448-x#)
@@ -40,4 +42,4 @@ Here you can find the references where to download the datasets where we found t
 
 * Points of interest: regions containing previously identified SNPs (Manuzzi et al., 2021); 
 
-* Regions of interest: Genes 
+* Random areas: these were designed using contigs larger than 200 bp.
