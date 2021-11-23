@@ -11,6 +11,7 @@ The Wiki Page of _supeRbaits_ contains:
 * [Input data](https://github.com/BelenJM/supeRbaits/wiki/Types-of-input-data)
 * [Output data](https://github.com/BelenJM/supeRbaits/wiki/Output-data)
 * [Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial)
+* [Repositories](https://github.com/BelenJM/supeRbaits/wiki/Repositories-for-the-dataset-examples)
 
 The latest _supeRbaits_ code is available on [GitHub](https://github.com/BelenJM/supeRbaits).
 
