@@ -8,14 +8,20 @@ Here you can find the references where to download the datasets where we found t
 
 * Regions of interest: these were genes of interest or regions with known Quantitative Trait Loci (QTL): 
 > -Related to growth (Baranski, Moen, & Våge, 2010; H.-Y. Tsai et al., 2015; H. Y. Tsai et al., 2015);
+
 > -Susceptibility to pancreatic disease (Gonen et al., 2015); or infectious pancreatic necrosis (R. D. Houston et al., 2010; Ross D. Houston et al., 2012; Moen, Baranski, Sonesson, & Kjøglum, 2009; Moen et al., 2015)
+
 > -Genes related to survival in the wild ([Besnier et al., 2015](https://www.nature.com/articles/hdy201515))
 
 * Points of interest: mainly Single Nucleotide Polymorphisms of interest (SNPs) from: 
 > -SNP chip can be downloaded from [Karlsson et al.(2011)](https://onlinelibrary.wiley.com/doi/10.1111/j.1755-0998.2010.02959.x)
+
 > -List of SNPs identified as related to parasite-driven evolution in Atlantic salmon ([Zueva et al., 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0091672));
+
 > -Growth-related traits(Gutierrez, Yáñ Ez, Fukui, Swift, & Davidson, 2015; Vasemägi, Kahar, & Ozerov, 2016); 
+
 > -Inmune-related areas [Kjærner-Semb et al., 2016]();
+
 > -Hatchery-related environment or differentiation between wild/hatchery individuals (Karlsson, Moen, Lien, Glover, & Hindar, 2011; Pritchard et al., 2016).
 > -Specific SNPs from SNP chips (e.g. Karlsson et al. 2011), included the ones known to be linked to age of maturation at sea (Barson et al., 2015)
 
@@ -35,7 +41,9 @@ Here you can find the references where to download the datasets where we found t
 
 * Points of interest: 
 > - We downloaded the SNP datasets e.g. from [Moen et al., 2008](https://bmcgenomdata.biomedcentral.com/articles/10.1186/1471-2156-9-18) and [Hubert et al.](https://bmcgenomics.biomedcentral.com/articles/10.1186/1471-2164-11-191). We filtered the datasets following [Hemmer-Hansen et al., 2013](https://onlinelibrary.wiley.com/doi/full/10.1111/mec.12284). We also included SNPs from [Therkildsen et al., 2013](https://onlinelibrary.wiley.com/doi/full/10.1111/eva.12055).  
+
 > - SNPs related to salinity which can be found in [Berg et al., 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4494048/) 
+
 > - Sex-related locus SNPs described in [Star et al., 2016](https://www.nature.com/articles/srep31235).
 
 * Random areas: these were designed using the inversion areas (see above) and the rest of the genome excluding the masked areas referred before.
@@ -46,6 +54,7 @@ Here you can find the references where to download the datasets where we found t
 
 * Areas of interest: 
 > - Regions containing genes of interest, selected based on the annotation of the transcriptome in Blast2Go ([Conesa et al. 2005](https://pubmed.ncbi.nlm.nih.gov/16081474/)); 
+
 > - Regions with previously designed baits ([Manuzzi et al., 2021](https://assets.researchsquare.com/files/rs-334053/v1/dcb9de23-7377-42b6-a56a-abed5d0dcfd8.pdf?c=1631879705)).
 
 * Points of interest: 
