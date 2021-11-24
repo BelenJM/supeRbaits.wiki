@@ -23,6 +23,7 @@ Here you can find the references where to download the datasets where we found t
 > -Inmune-related areas [Kjærner-Semb et al., 2016]();
 
 > -Hatchery-related environment or differentiation between wild/hatchery individuals (Karlsson, Moen, Lien, Glover, & Hindar, 2011; Pritchard et al., 2016).
+
 > -Specific SNPs from SNP chips (e.g. Karlsson et al. 2011), included the ones known to be linked to age of maturation at sea (Barson et al., 2015)
 
 * Random areas: baits on this category were designed using the whole-genome excluding the masked regions.
