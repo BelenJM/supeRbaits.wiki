@@ -118,6 +118,8 @@ baits_salmon_5 <- do_baits(n=10000,database = "example_data/ICSASG_v2_tutorial.f
                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
 
+One question that could arise (and that we were asked by a reviewer during the review process of the article/this R package) is _what would happen when the region of interest causes the baits to not be distributed evenly?_ For instance, let's say the region is of a certain length (e.g. 210 bp) and we want to design 120-bp long baits, with 4x tiling): what would happen to the last 10 bp? In that case, the “region”-baits will be put entirely inside the region. At the moment, if the bait size does not fit the region (e.g. if it goes beyond the last 10 bp), that "region"-bait will be excluded by _supeRbaits_. For regions that are smaller than the bait size, we recommend setting a “target”-bait instead. Example: Having a region between bp 50 and 100, with baits of size 20, would produce up to 32 region baits (first one would be 50-69 and last would be 81-100). From these, the user can select the baits that fit what it is needed.
+
 ## Playing with the proportion of baits and tiling
 
 You can define the proportion of baits from the total baits (_n_) that you want to be designed in these regions/targets, using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
