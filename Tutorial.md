@@ -55,7 +55,7 @@ Note that if you plan to design more than 100000, we recommend that you divide t
 supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
 ```
 # we store the output under the name "hello_baits"
-hello_baits <- do_baits(n.per.seq=100, database = "ICSASG_v2_tutorial.fa")
+hello_baits <- do_baits(n.per.seq=100, size=120, database = "ICSASG_v2_tutorial.fa")
 
 # the output consists on different parts:
 hello_baits$baits
