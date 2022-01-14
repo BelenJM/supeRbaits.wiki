@@ -94,7 +94,6 @@ baits_salmon3 <- do_baits(n=10000, size = 120, database = "example_data/ICSASG_v
 # check the number of bait types
 table(baits_salmon3$baits$NC_027323.1$bait_type) # it should be roughly 50% in this case
 ```
-
 We can also do similar as above by generating baits that fall within region areas, e.g. genic areas. Same principle:
 ```
 baits_salmon4 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
@@ -103,8 +102,9 @@ baits_salmon4 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_
                           exclusions = "example_data/repeatMasker_tutorial.txt")
 
 # check the number of bait types
-table(baits_salmon4$baits$NC_027323.1$bait_type) # it should be roughly 50% in this case
+table(baits_salmon4$baits$NC_027323.1$bait_type) # it should be roughly 75% in this case
 ```
+An important point here is that _supeRbaits_ will shift percentages to random if needed (e.g. if targets/regions are too small to fit the desired number of baits at the requested bait sizes).
 
 Finally, it is possible to combine all the information together. For instance:
 ```
@@ -146,7 +146,7 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 ## Blasting your baits
 
-The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. 
+The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Please note that _blast_baits()_ has been only tested in LINUX/Mac and not in Windows. Refer to blast+ documentation for more information.
 
 Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
 
@@ -180,3 +180,6 @@ blastn [-h] [-help] [-import_search_strategy filename]
     [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
     [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
 ```
+As _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an error. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use blast+.
+
+The output of _blast_baits()_ contains an extra column (with respect to the output of _do_baits()_) where the number of regions where each bait generated blasts to the provided reference genome (column "n_matches"). This output will allow the user to decide which baits they want to keep based on uniqueness.
