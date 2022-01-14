@@ -146,7 +146,7 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 ## Blasting your baits
 
-The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Please note that _blast_baits()_ has been only tested in LINUX/Mac and not in Windows. Refer to blast+ documentation for more information.
+The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Refer to blast+ documentation for more information. Please note that _blast_baits()_ has been only tested in LINUX/Mac and not in Windows. 
 
 Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
 
