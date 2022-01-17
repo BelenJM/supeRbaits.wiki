@@ -146,9 +146,9 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 ## Blasting your baits
 
-The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Refer to blast+ documentation for more information. Please note that, currently, the function _blast_baits()_ has been only fully tested in LINUX/Mac and not in Windows, so we recommend running this function in those operating systems. 
+The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the _blast+_ software in your laptop or system. The _blast+_ software contains stand-alone executables to implement different functionalities. Refer to _blast+_ documentation for more information. Please note that, currently, the function _blast_baits()_ has been only fully tested in LINUX/Mac and not in Windows, so we recommend running this function in those operating systems. 
 
-Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
+Once _blast+_ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
 
 ```
 blastn [-h] [-help] [-import_search_strategy filename]
@@ -180,11 +180,11 @@ blastn [-h] [-help] [-import_search_strategy filename]
     [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
     [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
 ```
-For instance, the user could run _blast_baits_. Please, note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use blast+ and understand its warnings.
-
+For instance, the user could run _blast_baits_ using default parameters with the line of code below. 
 ```
 baits_salmon_1 <- blast_baits(baits_salmon_1)
 ```
+Note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use _blast+_ and to understand its warnings.
 
 The output of _blast_baits()_ adds an extra column to the output of _do_baits()_ (column "n_matches"). This column refers to the number of regions where each bait generated blasts to the provided reference genome. This new column will allow the user to decide which baits they want to keep based on uniqueness, and this can be easily done using R. For instance, if the user would like to keep only baits that blast 1 time to the genome:
 
