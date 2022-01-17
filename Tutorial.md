@@ -8,7 +8,7 @@ With the following command, you can get access to the main links where to find i
 ```
 help("supeRbaits")
 ```
-More comprehensive documentation is available here in this GitHub wiki. Further information and the background/guidelines to design the baits can be found in the manuscript ([Jimenez-Mena et al., 2021](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits)).
+More comprehensive documentation is available here in this GitHub wiki. Further information and the background/guidelines to design the baits can be found in the ([pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits)).
 
 If you have further questions about the use of _supeRbaits_ or you want to report a bug, please contact us via GitHub, or post your questions in Issues, also via GitHub. This way more users will benefit from the answers and discussion posted there.
 
@@ -19,7 +19,7 @@ Check that you have the input files in the right format (see [here](https://gith
 
 ## Dataset for the tutorial
 
-For this tutorial, we will be working with one of the examples of datasets described in the [manuscript](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits). You can download the files from the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324); The tutorial dataset consists on (a short part of a) reference genome, two files containing SNPs and genes, and another one containing positions where we have repeated areas within the reference genome. The file of the reference genome included in the tutorial has been modified from the genome assembly of the Atlantic salmon, which can be downloaded from https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/. For the purpose of practicing with a real dataset but also save computational time when running the examples, we have scaled down the genome to work with a sub-selection of it. One way to do this is how we have done it, selecting only a few chromosomes. For this tutorial, we have selected four chromosomes with shorter lengths, named “NC_027308.1” (ssa9), “NC_027323.1” (ssa24), “NC_027324.1” (ssa25) and “NC_027325.1” (ssa26); see details of lengths of each chromosome/scaffold here: https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/#/st). 
+For this tutorial, we will be working with part of one of the examples of datasets described in the [pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits). You can download the files from the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324); The tutorial dataset consists on (a short part of a) reference genome, two files containing SNPs and genes, and another one containing positions where we have repeated areas within the reference genome. The file of the reference genome included in the tutorial has been modified from the genome assembly of the Atlantic salmon, which can be downloaded from https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/. For the purpose of practicing with a real dataset but also save computational time when running the examples, we have scaled down the genome to work with a sub-selection of it. One way to do this is how we have done it, selecting only a few chromosomes. For this tutorial, we have selected four chromosomes with shorter lengths, named “NC_027308.1” (ssa9), “NC_027323.1” (ssa24), “NC_027324.1” (ssa25) and “NC_027325.1” (ssa26); see details of lengths of each chromosome/scaffold here: https://www.ncbi.nlm.nih.gov/assembly/GCF_000233375.1/#/st). 
 
 To select the chromosomes, we used samtools faidx (for each chromosome, adding it to the new fasta file by using ">>"):
 ```
@@ -32,12 +32,12 @@ We have also sub-selected the regions ("candidateGenes_tutorial.txt")  and the S
 
 _do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can use to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 120-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
 
-With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length in base pairs of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in supeRbaits terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the sub-selected reference genome of the Atlantic salmon, "ICSASG_v2_tutorial.fa"), the database consists on 4 chromosomes. With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
+With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length in base pairs of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the sub-selected reference genome of the Atlantic salmon, "ICSASG_v2_tutorial.fa"), the database consists on 4 chromosomes. With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 ```
 do_baits(n=10000, size= 120, database = "ICSASG_v2_tutorial.fa")
 ```
-In our example, those 4 chromosomes will thus be supeRbaits' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120-bp, that we want to create. 
+In our example, those 4 chromosomes will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120-bp, that we want to create. 
 
 If we want to establish the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. 
 ```
@@ -52,7 +52,7 @@ do_baits(n.per.seq=100, size=120, database = "ICSASG_v2_tutorial.fa")
 Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
 
 ## First look at the output
-supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
+_supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
 ```
 # we store the output under the name "hello_baits"
 hello_baits <- do_baits(n.per.seq=100, size=120, database = "ICSASG_v2_tutorial.fa")
@@ -146,7 +146,7 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 ## Blasting your baits
 
-The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Refer to blast+ documentation for more information. Please note that _blast_baits()_ has been only tested in LINUX/Mac and not in Windows, so we recommend running this function in those operating systems (at least for the moment). 
+The function named _blast_baits()_ allows to blast your designed baits and check how many hits they have against the database you used to create them, or another one you specify. In order to use _blast_baits()_, you first need to install the blast+ software in your laptop or system. The blast+ software contains a few stand-alone executables to implement different functionalities. Refer to blast+ documentation for more information. Please note that, currently, the function _blast_baits()_ has been only fully tested in LINUX/Mac and not in Windows, so we recommend running this function in those operating systems. 
 
 Once blast+ is correctly installed and the path is located, you are ready to run _blast_baits()_. The input of this function is the output of _do_baits()_ and you have the option to interact with _blastn_ by the argument _blastn_args_ . The following parameters are already set and should not be changed: -db ([-db database_name]), -query [-query input_file], -out ([-out output_file]) and -outfmt ([-outfmt format]), but you can change the rest, which are:
 
@@ -180,6 +180,14 @@ blastn [-h] [-help] [-import_search_strategy filename]
     [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
     [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
 ```
-As _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an error. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use blast+.
+For instance, the user could run _blast_baits_. Please, note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use blast+ and understand its warnings.
 
-The output of _blast_baits()_ contains an extra column (with respect to the output of _do_baits()_) where the number of regions where each bait generated blasts to the provided reference genome (column "n_matches"). This output will allow the user to decide which baits they want to keep based on uniqueness.
+```
+baits_salmon_1 <- blast_baits(baits_salmon_1)
+```
+
+The output of _blast_baits()_ adds an extra column to the output of _do_baits()_ (column "n_matches"). This column refers to the number of regions where each bait generated blasts to the provided reference genome. This new column will allow the user to decide which baits they want to keep based on uniqueness, and this can be easily done using R. For instance, if the user would like to keep only baits that blast 1 time to the genome:
+
+```
+baits_to_keep <- baits_salmon_1$baits$n_matches == "1"
+```
