@@ -143,9 +143,10 @@ baits_salmon_1 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2
                          gc = c(0.35, 0.55))
 ```
 
+
 Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area. For specific regions or targets that you are interested in (_i.e._ regions: specific areas of the genome that we really want to include in our bait set because of their high interest for the study; targets: typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database), you have the opportunity to include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
 
-For instance, if we want to generate a set of baits with 2x tiling, we can use:
+For instance, if we want to generate a set of baits in a region area with 2x tiling, we can use:
 ```
 baits_salmon_1 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
                          regions= "example_data/candidateGenes_tutorial.txt",
