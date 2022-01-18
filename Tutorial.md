@@ -185,7 +185,7 @@ For instance, the user could run _blast_baits_ using default parameters with the
 ```
 baits_salmon_1 <- blast_baits(baits_salmon_1)
 ```
-Note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation. _supeRbaits_ relies on the user to know how to use _blast+_ and to understand its warnings.
+Note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself. Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation, so the user can correctly interpret the results. _supeRbaits_ relies on the user to know how to use _blast+_ and to understand its warnings.
 
 The output of _blast_baits()_ adds an extra column to the output of _do_baits()_ (column "n_matches"). This column refers to the number of regions where each bait generated blasts to the provided reference genome. This new column will allow the user to decide which baits they want to keep based on the blast results, and this can be easily done using R. For instance, if the user would like to keep only baits that blast 1 time to the genome:
 
