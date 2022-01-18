@@ -14,8 +14,7 @@ If you have further questions about the use of _supeRbaits_ or you want to repor
 
 ## Preparing the input files
 
-Check that you have the input files in the right format (see [here](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data) to check this). You can see more examples of the formats by looking at the files that we will be using for the tutorial, which you can find it in the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324))
-.
+_supeRbaits_ needs the input files in a specific format. You can check which is the format [here](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data) to check this). You can see more examples of the formats by looking at the files that we will be using for the tutorial, which you can find it in the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324)).
 
 ## Dataset for the tutorial
 
@@ -28,6 +27,8 @@ samtools faidx GCF_000233375.1_ICSASG_v2_genomic.fa NC_027323.1 >> ICSASG_v2_sel
 
 We have also sub-selected the regions ("candidateGenes_tutorial.txt")  and the SNPs ("candidateSNPs_tutorial.txt") we are interested in designing baits on, as well as the areas that we would like to exclude from the bait area ("repeatMasker_tutorial.txt"), respectively. 
 
+For the purpose of the tutorial, download the files and place them in a folder called "example_data" at your preferred location in your laptop.
+
 ## Giving a first try
 
 _do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can use to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 120-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
@@ -35,18 +36,18 @@ _do_baits()_ is the main function of _supeRbaits_. This function has a set of di
 With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length in base pairs of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the sub-selected reference genome of the Atlantic salmon, "ICSASG_v2_tutorial.fa"), the database consists on 4 chromosomes. With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 ```
-do_baits(n=10000, size= 120, database = "ICSASG_v2_tutorial.fa")
+do_baits(n=10000, size= 120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 In our example, those 4 chromosomes will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120-bp, that we want to create. 
 
 If we want to establish the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. 
 ```
-do_baits(n=10000, size=120, min.per.seq=50, database = "ICSASG_v2_tutorial.fa")
+do_baits(n=10000, size=120, min.per.seq=50, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultanously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
 ```
-do_baits(n.per.seq=100, size=120, database = "ICSASG_v2_tutorial.fa")
+do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
@@ -55,7 +56,7 @@ Note that if you plan to design more than 100000, we recommend that you divide t
 _supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under a specific name, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
 ```
 # we store the output under the name "hello_baits"
-hello_baits <- do_baits(n.per.seq=100, size=120, database = "ICSASG_v2_tutorial.fa")
+hello_baits <- do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
 
 # the output consists on different parts:
 hello_baits$baits
@@ -70,7 +71,7 @@ Under "$input.summary" it is possible to recall the information from the run and
 
 The "$excluded_baits" part of the output will contain, for example, sequences that have less or more content of GC bases than what we want our baits to have. We can specify the GC contents under the option "gc" within the _do_baits()_ function in _supeRbaits_. For instance, we would like to generate baits with a GC content between 35% and 55%; we would indicate this in _supeRbaits_ by:
 ```
-do_baits(n.per.seq=10000, size=120, database = "ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
+do_baits(n.per.seq=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
 ```
 The baits that have less or more content of GC bases will be filtered out by _supeRbaits_ but one can still find them under "$excluded_baits". It is useful to have them stored at this stage so one can see, if interested, the proportion of potential baits that passed the GC criteria vs. the total amount.
 
