@@ -26,7 +26,7 @@ One of the functions of supeRbaits is _blast_baits()_ which allows the user to b
 
 After you have installed the software:
 
-* If you are using Linux, you can follow [these steps](https://www.ncbi.nlm.nih.gov/books/NBK569861/#intro_Installation.RedHat_Linux)
+* If you are using Linux, you can follow [these steps](https://www.ncbi.nlm.nih.gov/books/NBK569861/#intro_Installation.RedHat_Linux); if you have super user rights, you can use _sudo apt install ncbi-blast+_
 * For Windows, you need to make sure that R finds the executable. You do this by first locating the path to the executable "blastn" in your own system (e.g. C:\Program Files\NCBI\blast-2.12.0+\bin), and then include the path in R by using:
 
 ```
