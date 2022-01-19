@@ -37,5 +37,5 @@ sudo apt install ncbi-blast+
 Sys.setenv(PATH = paste(Sys.getenv("PATH"), "C:/Program Files/NCBI/blast-2.12.0+/bin", sep= .Platform$path.sep))
 ```
 
-If the path is not correct, or blast+ is not correctly installed, _supeRbaits_ will notify you something like "Error: Executable for makeblastdb not found! Please make sure that the software is correctly installed and, if necessary, path variables are set." when trying to run _blast_baits()_
+If the path is not correct, or blast+ is not correctly installed, _supeRbaits_ will notify you something like "_Error: Executable for makeblastdb not found! Please make sure that the software is correctly installed and, if necessary, path variables are set._" when trying to run _blast_baits()_
 
