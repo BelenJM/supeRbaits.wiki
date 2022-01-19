@@ -14,7 +14,7 @@ If you have further questions about the use of _supeRbaits_ or you want to repor
 
 ## Preparing the input files
 
-_supeRbaits_ needs the input files in a specific format. You can check which is the format [here](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data). You can see more examples of the formats by looking at the files that we will be using for the tutorial, which you can find it in the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324)).
+_supeRbaits_ needs the input files in a specific format. You can check which is the format [here](https://github.com/BelenJM/supeRbaits/wiki/Types-of-Input-data). You can see more examples of the formats by looking at the files that we will be using for the tutorial, which you can find it in the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324).
 
 ## Dataset for the tutorial
 
