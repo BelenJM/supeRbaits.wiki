@@ -4,7 +4,7 @@ This is the tutorial describing how to work with _supeRbaits_ and create your ba
 
 ## Getting help
 
-With the following command, you can get access to the main links where to find information about the functionalities of _supeRbaits_:
+Once you have installed _supeRbaits_, opened R and loaded the package following the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation), you can get access to the main links where to find information about the functionalities of _supeRbaits_ through this command in _R_:
 ```
 help("supeRbaits")
 ```
