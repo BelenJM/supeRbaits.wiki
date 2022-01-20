@@ -32,22 +32,22 @@ setwd("your/own/path/") # to be changed with your own path ;)
 
 ## Giving a first try
 
-_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 100-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
+_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 1000 baits of 100-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
 
 With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length (in base pairs) of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the DNA sequence itself). The database included within the tutorial dataset, i.e. the sub-selected reference genome of the Atlantic salmon ("ICSASG_v2_tutorial.fa"), consists on 4 chromosomes, i.e. 4 sequences (in _supeRbaits_ terms). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 To simply get started, we can type the following command:
 
 ```
-do_baits(n=10000, size= 100, database = "example_data/ICSASG_v2_tutorial.fa")
+do_baits(n=1000, size= 100, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
-In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 100 base pairs, that we want to create.
+In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 1000 baits, each with a length of 100 base pairs, that we want to create.
 
 You might have noticed that _supeRbaits_ prints out some messages while you are waiting for your baits to be generated. The messages are intended to inform the user knows what is going on behind _supeRbaits_ , that all is going fine and that there might be a good time to go for a cup of coffee meanwhile _supeRbaits_ is busy. Examples of these messages are _"M: Compiling the sequences' lengths. This operation can take some time."_, _"M: Finding bait positions for each sequence."_, _"M: Retrieving bait base pairs. This operation can take some time."_. If there is an actual error, _supeRbaits_ will notify it too and stop running, so the user can fix what's wrong and run _supeRbaits_ again.
 
-If we want to define the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. To do this, we'll type:
+If we want to define the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. This argument (together with _n.per.seq_) is interesting to use if our sequences have different lengths and the user does not want that _supeRbaits_ distributes baits around the sequences proportionally to the sequences’ size. To use this argument, we'll type:
 ```
-do_baits(n=10000, size=100, min.per.seq=50, database = "example_data/ICSASG_v2_tutorial.fa")
+do_baits(n=1000, size=100, min.per.seq=200, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultaneously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
@@ -112,7 +112,7 @@ table(type_bait_ex3$NC_027323.1) # random: 841; target: 840
 table(type_bait_ex3$NC_027324.1) # random: 896; target: 895
 table(type_bait_ex3$NC_027325.1) # random: 814; target: 814
 ```
-One thing to notice here is how _supeRbaits_ assigns baits for each sequence, e.g. chromosome. The baits will be distributed around the sequences proportionally to the sequences’ size. In our tutorial example, the chromosome NC_027308.1 is the largest of the 4 sequences, so _supeRbaits_ is assigning proportionally more baits to that sequence.
+Because we have not indicated _supeRbaits_ the _min.per.seq_ argument, remember that _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size. That's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits.
 
 We can also do similar as above by generating baits that fall within region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits exclusively in the regions' area, so we'll indicate that we want 100% of the baits falling in the regions (_regions.prop_= 1). Same principle:
 ```
