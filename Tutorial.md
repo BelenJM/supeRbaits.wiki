@@ -28,7 +28,6 @@ For the tutorial, we have also sub-selected the regions ("candidateGenes_tutoria
 For the purpose of the tutorial, download the files and place them in a folder called "example_data" at your preferred location in your laptop, e.g. PATH="home/user/Documents/". Remember to indicate _R_ your path so it finds the files that you have just stored. You can do that by typing:
 ```
 setwd("home/user/Documents/")
-
 ```
 
 ## Giving a first try
@@ -42,7 +41,9 @@ To simply get started, we can type the following command:
 ```
 do_baits(n=10000, size= 120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
-In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120 base pairs, that we want to create. 
+In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120 base pairs, that we want to create.
+
+You might have noticed that _supeRbaits_ prints out some messages while you are waiting for your baits to be generated. The messages are intended to inform the user of what are the steps that _supeRbaits_ is busy with so the user knows all is going fine and that there is time to go for a cup of coffee meanwhile. Examples of these messages are _"M: Compiling the sequences' lengths. This operation can take some time."_, _"M: Finding bait positions for each sequence."_, _"M: Retrieving bait base pairs. This operation can take some time."_.
 
 If we want to define the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. To do this, we'll type:
 ```
