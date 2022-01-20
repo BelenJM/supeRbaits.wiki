@@ -27,7 +27,7 @@ For the tutorial, we have also sub-selected the regions ("candidateGenes_tutoria
 
 For the purpose of the tutorial, download the files and place them in a folder called "example_data" at your preferred location in your laptop, e.g. PATH="home/user/Documents/". Remember to indicate _R_ your path so it finds the files that you have just stored. You can do that by using the _setwd_ command in _R_:
 ```
-setwd("your/own/path/") # remember to write your own path!
+setwd("your/own/path/") # to be changed with your own path ;)
 ```
 
 ## Giving a first try
