@@ -32,39 +32,39 @@ setwd("home/user/Documents/")
 
 ## Giving a first try
 
-_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 120-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
+_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 100-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
 
 With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length (in base pairs) of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the DNA sequence itself). The database included within the tutorial dataset, i.e. the sub-selected reference genome of the Atlantic salmon ("ICSASG_v2_tutorial.fa"), consists on 4 chromosomes, i.e. 4 sequences (in _supeRbaits_ terms). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 To simply get started, we can type the following command:
 
 ```
-do_baits(n=10000, size= 120, database = "example_data/ICSASG_v2_tutorial.fa")
+do_baits(n=10000, size= 100, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
-In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120 base pairs, that we want to create.
+In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 100 base pairs, that we want to create.
 
-You might have noticed that _supeRbaits_ prints out some messages while you are waiting for your baits to be generated. The messages are intended to inform the user of what are the steps that _supeRbaits_ is busy with so the user knows all is going fine and that there is time to go for a cup of coffee meanwhile. Examples of these messages are _"M: Compiling the sequences' lengths. This operation can take some time."_, _"M: Finding bait positions for each sequence."_, _"M: Retrieving bait base pairs. This operation can take some time."_.
+You might have noticed that _supeRbaits_ prints out some messages while you are waiting for your baits to be generated. The messages are intended to inform the user knows what is going on behind _supeRbaits_ , that all is going fine and that there might be a good time to go for a cup of coffee meanwhile _supeRbaits_ is busy. Examples of these messages are _"M: Compiling the sequences' lengths. This operation can take some time."_, _"M: Finding bait positions for each sequence."_, _"M: Retrieving bait base pairs. This operation can take some time."_. If there is an actual error, _supeRbaits_ will notify it too and stop running, so the user can fix what's wrong and run _supeRbaits_ again.
 
 If we want to define the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. To do this, we'll type:
 ```
-do_baits(n=10000, size=120, min.per.seq=50, database = "example_data/ICSASG_v2_tutorial.fa")
+do_baits(n=10000, size=100, min.per.seq=50, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultaneously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
 ```
-do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
+do_baits(n.per.seq=100, size=100, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 Note that if you plan to design more than 100000 baits, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
 
-So far we have not stored the output of _supeRbaits_ in an R object, as we have been simply been focused on how we get _supeRbaits_ to design baits. For the following part of the tutorial, we will store the output in an object so we can explore the output and play with different functionalities of the package.
+So far we have not stored the output of _supeRbaits_ in an R object, as we have been simply been focused on how we get _supeRbaits_ to design baits. For the following part of the tutorial, we will store the output in _R_ objects so we can explore the output and play with different functionalities of the package, through a series of examples.
 
 ## First look at the output
 _supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under an R object, so it is easier to manipulate it and explore its different parts: _baits_, _excluded_baits_ and _input.summary_. 
 
-For instance, let's generate 100 baits per sequence, 120-base pairs long, in our database. We will store the output under the object name "hello_baits". We do this by using the following command:
+For instance, let's generate 100 baits per sequence, 100-base pairs long, in our database. We will store the output under the object name "hello_baits". We do this by using the following command:
 ```
-hello_baits <- do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
+hello_baits <- do_baits(n.per.seq=100, size=100, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
 The output consists on different parts, which can be explored by typing:
@@ -75,51 +75,65 @@ hello_baits$input.summary
 ```
 The part "$baits" contains the characteristics of each bait per sequence/chromosome/scaffold. Under "$excluded_baits" one can find a list of the baits that have been discarded (due to the thresholds we have set, e.g. GC content, see below). Under "$baits" one can access the baits that have been generated under each sequence/chromosome/scaffold. If regions or targets have been specified, we would be able to see the type of bait for each bait (e.g. if it is a “random”, “target” or “region” bait); otherwise, all the baits will appear under the category "random". The output of "$baits" also contains a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); counts of each nucleotide type (no_A; no_T; no_G; no_C), unknown bases (no_UNK), counts of AT (no_AT) or GC (no_GC) and percentage of GC content (pGC).
 
-Under "$input.summary" it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait).
+The "$excluded_baits" part of the output will contain sequences that have been filtered out as part of the filtering criteria in the command. For instance, here _supeRbaits_ will store sequences that have lower or higher content of GC bases than we have specified to _supeRbaits_ under the _gc_ argument. See the following section for more information. In the _hello_baits_ example, this part of the output is empty, as we did not specify to _supeRbaits_ what we wanted any _GC_ filters (the _gc_ argument was not used) so all baits were stored under "$baits".
+
+Under "$input.summary" it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait). In our _hello_baits_ example, only "$input.summary$chr.lengths" and "$input.summary$size" contain data; "$input.summary$exclusions", "$input.summary$targets" and "$input.summary$regions" remain empty because we did not specify any inputs for exclusions, targets or regions so there was no bait generated for those categories. 
 
 ## Filtering for GC content
 
 The "$excluded_baits" part of the output will contain, for example, sequences that have less or more content of GC bases than what we want our baits to have. We can specify the GC contents under the option "gc" within the _do_baits()_ function in _supeRbaits_. For instance, if we want to generate baits with a GC content between 35% and 55%, we would indicate this in _supeRbaits_ by:
 ```
-baits_ex1 <- do_baits(n.per.seq=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
+baits_ex1 <- do_baits(n.per.seq=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
 ```
-The baits that have less or more content of GC bases will be filtered out by _supeRbaits_ but one can still find them under "$excluded_baits". It is useful to have them stored at this stage so one can see, if interested, the proportion of potential baits that passed the GC criteria vs. the total amount.
+The baits that have a lower or higher content of GC bases than the range specified in the _gc_ argument will be filtered out by _supeRbaits_. The filtered baits can be found under "$excluded_baits". It is useful to have them stored at this stage so one can see, if interested, the proportion of potential baits that passed the GC criteria vs. the total amount.
 
 ## Generating the bait set excluding certain areas
 
-There are areas on the genome that we typically want to avoid for several reasons - one of them could be because they have repeated areas. We can use datasets such as the ones generated by RepeatMasker or similar softwares to make an exclusion dataset that we can feed to _supeRbaits_ to exclude those areas for the baits. For our example, we used the repeatMasker dataset from the Atlantic salmon genome to generate a BED file that we could use for _supeRbaits_ so we can use it like this:
+There are areas on the genome that we typically want to avoid for several reasons - one of them could be because they have repeated areas. We can use datasets such as the ones generated by RepeatMasker or similar softwares to make an exclusion dataset that we can feed to _supeRbaits_ to exclude those areas for the baits. For our example, we used a repeat-region dataset from the Atlantic salmon genome to generate a BED file that we could use for _supeRbaits_ so we can use it like this:
 ```
-baits_ex2 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa",
+baits_ex2 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa",
                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
 Note that the baits that will fall within the exclusions' areas won't be stored under "$excluded_baits".
 
 ## Generating the bait set including areas or points of interest
-If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ too. In this case, we can specify how many or in what proportion from the total number of baits we want the baits that fall within the targets' area. For example, say we want to generate 50% of baits within targets, and 50% of random baits, we'll use _supeRbaits_ like this:
+If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ too. In this case, we can specify how many or in what proportion from the total number of baits we want the baits that fall within the targets' area. For example, say we want to generate 50% of baits within targets, and 50% of random baits, we'll use _supeRbaits_ like this (note that we have added the _seed_ argument which is a random seed so users can reproduce the exact results):
 ```
-baits_ex3 <- do_baits(n=10000, size = 120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
                           targets.prop = 0.5,
-                          exclusions = "example_data/repeatMasker_tutorial.txt")
+                          exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
+```
+To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. Let's have a look at the different chromosomes:
+```
+type_bait_ex3 <- sapply(baits_ex3$baits, `[[`, 'bait_type')
+table(type_bait_ex3$NC_027308.1) # random: 2450; target: 2450
+table(type_bait_ex3$NC_027323.1) # random: 841; target: 840
+table(type_bait_ex3$NC_027324.1) # random: 896; target: 895
+table(type_bait_ex3$NC_027325.1) # random: 814; target: 814
+```
+One thing to notice here is how _supeRbaits_ assigns baits for each sequence, e.g. chromosome. The baits will be distributed around the sequences proportionally to the sequences’ size. In our tutorial example, the chromosome NC_027308.1 is the largest of the 4 sequences, so _supeRbaits_ is assigning proportionally more baits to that sequence.
 
-# check the number of bait types
-table(baits_ex3$baits$NC_027323.1$bait_type) # it should be roughly 50% in this case
+We can also do similar as above by generating baits that fall within region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits exclusively in the regions' area, so we'll indicate that we want 100% of the baits falling in the regions (_regions.prop_= 1). Same principle:
 ```
-We can also do similar as above by generating baits that fall within region areas, e.g. genic areas. Same principle:
-```
-baits_ex4 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex4 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           regions= "example_data/candidateGenes_tutorial.txt",
-                          regions.prop = 0.75,
-                          exclusions = "example_data/repeatMasker_tutorial.txt")
-
-# check the number of bait types
-table(baits_ex4$baits$NC_027323.1$bait_type) # it should be roughly 75% in this case
+                          regions.prop = 1,
+                          exclusions = "example_data/repeatMasker_tutorial.txt", seed = 12354)
 ```
-An important point here is that _supeRbaits_ will shift percentages to random if needed (e.g. if targets/regions are too small to fit the desired number of baits at the requested bait sizes).
+Checking the number of bait types in each chromosome by using, for instance:
+```
+type_bait_ex4 <- sapply(baits_ex4$baits, `[[`, 'bait_type')
+table(type_bait_ex4$NC_027308.1) # region: 455
+table(type_bait_ex4$NC_027323.1) # random: 83; region: 88
+table(type_bait_ex4$NC_027324.1) # random: 55; region: 132
+table(type_bait_ex4$NC_027325.1) # region: 187
+```
+You might have noticed that there are some baits that have been generated in the _random_ areas where we indicated to exclusively design baits under _regions_. This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to _random_ baits. So that is why in the _baits_ex4_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in _random_ areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
 
 Finally, it is possible to combine all the information together. For instance:
 ```
-baits_ex5 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                          regions= "example_data/candidateGenes_tutorial.txt",
                          targets = "example_data/candidateSNPs_tutorial.txt",
                          exclusions = "example_data/repeatMasker_tutorial.txt")
@@ -133,7 +147,7 @@ You can define the proportion of baits from the total baits (_n_) that you want 
 
 For instance:
 ```
-baits_ex6 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex6 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                          regions= "example_data/candidateGenes_tutorial.txt",
                          regions.prop = 0.5,
                          targets = "example_data/candidateSNPs_tutorial.txt",
@@ -144,7 +158,7 @@ baits_ex6 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tuto
 
 If we want to select more baits to fall within the regions than within the targets, we simply change the proportions:
 ```
-baits_ex7 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex7 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                          regions= "example_data/candidateGenes_tutorial.txt",
                          regions.prop = 0.75,
                          targets = "example_data/candidateSNPs_tutorial.txt",
@@ -158,7 +172,7 @@ Tiling allows you to include more coverage on a specific region, as you can add 
 
 For instance, if we want to generate a set of baits in a region area with 2x tiling, we can use:
 ```
-baits_ex8 <- do_baits(n=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex8 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                          regions= "example_data/candidateGenes_tutorial.txt",
                          regions.tiling = 2,
                          gc = c(0.35, 0.55))
