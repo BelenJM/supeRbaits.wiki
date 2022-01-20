@@ -55,7 +55,9 @@ Note that if you plan to design more than 100000 baits, we recommend that you di
 So far we have not stored the output of _supeRbaits_ in an R object, as we have been simply been focused on how we get _supeRbaits_ to design baits. For the following part of the tutorial, we will store the output in an object so we can explore the output and play with different functionalities of the package.
 
 ## First look at the output
-_supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under an R object, so it is easier to manipulate it and explore its different parts: _baits_, _excluded_baits_ and _input.summary_. For instance, let's generate 100 baits per sequence, 120-base pairs long, in our database. We will store the output under the object name "hello_baits":
+_supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under an R object, so it is easier to manipulate it and explore its different parts: _baits_, _excluded_baits_ and _input.summary_. 
+
+For instance, let's generate 100 baits per sequence, 120-base pairs long, in our database. We will store the output under the object name "hello_baits". We do this by using the following command:
 ```
 hello_baits <- do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
