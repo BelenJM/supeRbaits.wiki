@@ -1,14 +1,14 @@
 ## Introduction
 
-This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. We have included an example dataset from a "real" example to follow the tutorial. You can download the datasets from the [Zenodo repository](https://zenodo.org/record/5711324#.YZzbd9DMLcs). More information about the datasets and where we collected the data from can be found below. If you have not installed _supeRbaits_ yet, you can follow the instructions on how to do it [here](https://github.com/BelenJM/supeRbaits/wiki/Installation).
+This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. We have included an example dataset from a "real" example to follow the tutorial. You can download the datasets from the [Zenodo repository](https://zenodo.org/record/5711324#.YZzbd9DMLcs). More information about the datasets and where we collected the data from can be found below. To install _supeRbaits_, follow the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation).
 
 ## Getting help
 
-Once you have installed _supeRbaits_, opened R and loaded the package following the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation), you can get access to the main links where to find information about the functionalities of _supeRbaits_ through this command in _R_:
+Once you have installed _supeRbaits_, opened R and loaded the package following the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation), you can get access to some of the usage documentation of _supeRbaits_ through this command in _R_:
 ```
 help("supeRbaits")
 ```
-More comprehensive documentation is available here in this GitHub wiki. Further information and the background/guidelines to design the baits can be found in the ([pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits)).
+More comprehensive documentation is available here in this GitHub wiki. Further information and the background/guidelines to design the baits can be found in the [pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits).
 
 If you have further questions about the use of _supeRbaits_ or you want to report a bug, please contact us via GitHub, or post your questions in Issues, also via GitHub. This way more users will benefit from the answers and discussion posted there.
 
@@ -29,38 +29,39 @@ For the purpose of the tutorial, download the files and place them in a folder c
 
 ## Giving a first try
 
-_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can use to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 120-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
+_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 10000 baits of 120-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
 
-With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length in base pairs of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the sequence). Within the dataset example (the sub-selected reference genome of the Atlantic salmon, "ICSASG_v2_tutorial.fa"), the database consists on 4 chromosomes. With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
+With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length (in base pairs) of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the DNA sequence itself). The database included within the tutorial dataset, i.e. the sub-selected reference genome of the Atlantic salmon ("ICSASG_v2_tutorial.fa"), consists on 4 chromosomes, i.e. 4 sequences (in _supeRbaits_ terms). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 To simply get started, we can type the following command:
 
 ```
 do_baits(n=10000, size= 120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
-In our example, those 4 chromosomes will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120-bp, that we want to create. 
+In the example of command above, the 4 chromosomes of the database "ICSASG_v2_tutorial.fa" will thus be _supeRbaits_' sequences over which _supeRbaits_ will distribute the 10000 baits, each with a length of 120 base pairs, that we want to create. 
 
-If we want to establish the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. To do this, we'll type:
+If we want to define the minimum number of baits to be placed per each of those sequences we can use the _min.per.seq_ argument. The default is 1. To do this, we'll type:
 ```
 do_baits(n=10000, size=120, min.per.seq=50, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
-You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultanously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
+You can also specify a number of baits to generate per sequence (_n.per.seq_). You cannot use _n_ and _n.per.seq_ simultaneously. When possible, the _n.per.seq_ argument will generate the same number of baits to all sequences. This is done by:
 ```
 do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
 
-Note that if you plan to design more than 100000, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
+Note that if you plan to design more than 100000 baits, we recommend that you divide the sequences in various sets for memory reasons (otherwise, _supeRbaits_ could complain (or more importantly, your computer may crash!).
 
-So far we have not stored the output of _supeRbaits_ in an R object, as we have been simply been focused on getting started with _supeRbaits_ and understand its main functionalities. For the following part of the tutorial, we will store the output in an object so we can explore the results.
+So far we have not stored the output of _supeRbaits_ in an R object, as we have been simply been focused on how we get _supeRbaits_ to design baits. For the following part of the tutorial, we will store the output in an object so we can explore the output and play with different functionalities of the package.
 
 ## First look at the output
-_supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under an R object, and then you can manipulate it and see the different parts: _baits_, _excluded_baits_ and _input.summary_. For instance:
+_supeRbaits_ provides an output with different information stores in different objects. To visualize the output, you can first store the output from _supeRbaits_ under an R object, so it is easier to manipulate it and explore its different parts: _baits_, _excluded_baits_ and _input.summary_. For instance, let's generate 100 baits per sequence, 120-base pairs long, in our database. We will store the output under the object name "hello_baits":
 ```
-# we store the output under the name "hello_baits"
 hello_baits <- do_baits(n.per.seq=100, size=120, database = "example_data/ICSASG_v2_tutorial.fa")
+```
 
-# the output consists on different parts:
+The output consists on different parts, which can be explored by typing:
+```
 hello_baits$baits
 hello_baits$excluded_baits
 hello_baits$input.summary
@@ -71,7 +72,7 @@ Under "$input.summary" it is possible to recall the information from the run and
 
 ## Filtering for GC content
 
-The "$excluded_baits" part of the output will contain, for example, sequences that have less or more content of GC bases than what we want our baits to have. We can specify the GC contents under the option "gc" within the _do_baits()_ function in _supeRbaits_. For instance, we would like to generate baits with a GC content between 35% and 55%; we would indicate this in _supeRbaits_ by:
+The "$excluded_baits" part of the output will contain, for example, sequences that have less or more content of GC bases than what we want our baits to have. We can specify the GC contents under the option "gc" within the _do_baits()_ function in _supeRbaits_. For instance, if we want to generate baits with a GC content between 35% and 55%, we would indicate this in _supeRbaits_ by:
 ```
 hello_baits2 <- do_baits(n.per.seq=10000, size=120, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
 ```
