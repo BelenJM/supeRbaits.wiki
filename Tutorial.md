@@ -169,15 +169,19 @@ baits_ex7 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tuto
 ```
 
 
-Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area. For specific regions or targets that you are interested in (_i.e._ regions: specific areas of the genome that we really want to include in our bait set because of their high interest for the study; targets: typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database), you have the opportunity to include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
+Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area of interest. For example, in targets, typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database. You can include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
 
-For instance, if we want to generate a set of baits in a region area with 2x tiling, we can use:
+As an example, if we want to generate a set of baits in a target area with 3x tiling, we can use:
 ```
-baits_ex8 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         regions.tiling = 2,
-                         gc = c(0.35, 0.55))
+baits_ex8 <- do_baits(n=50, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
+                         targets = "example_data/candidateSNPs_tutorial.txt",
+                         targets.tiling=3, targets.prop=1, seed=8558)
 ```
+If we inspect the output of baits_ex8$baits for e.g. NC_027323.1,
+```
+baits_ex8$baits$NC_027323.1
+```
+we can see that 6 baits have been generated: 3 baits (corresponding to the 3x tiling that we have indicated as an argument) that are targeting the target of interest located in base pair position "23569627" in the "candidateSNPs_tutorial.txt" file, and other 3 baits targeting the target in base pair position "30245314". Within each sets of 3 baits, the starting positions differ between each bait, even for the same target, where the target of interest is placed somewhere along the interval. 
 
 ## Blasting your baits
 
