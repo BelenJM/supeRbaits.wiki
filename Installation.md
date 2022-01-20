@@ -1,5 +1,5 @@
 ## Installing the R-package
-_supeRbaits_ is a R-package, which means that you need to have R installed in your computer. For more information about how to install R, you can find more information [here](https://www.r-project.org/). 
+_supeRbaits_ is an R-package, which means that you need to have _R_ installed in your computer. For more information about how to install _R_, you can find more information [here](https://www.r-project.org/). 
 
 With R installed in your computer, you can now install _supeRbaits_. To do this, first install the _remotes_ package to allow installing the package from GitHub repository:
 ```
@@ -14,7 +14,7 @@ install_github("BelenJM/supeRbaits")
 library(supeRbaits)
 ```
 
-If everything is ok, when you load supeRbaits, the following message appears:
+If everything has been installed correctly, when you load _supeRbaits_, the following message appears:
 ```
 > library(supeRbaits)
 Welcome to supeRbaits!
@@ -22,7 +22,7 @@ Welcome to supeRbaits!
 
 ## Installing the _blast+_ software to use _blast_baits()_
 
-The second function of _supeRbaits_ is _blast_baits()_ which allows the user to blast the baits against the reference (or other database). If you want to use this function, you first need to have the _blast+_ software installed in your laptop/system. To do this, you need to install the software from [here](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.).
+The second function of _supeRbaits_ is _blast_baits()_, which allows the user to blast the baits against the reference (or other database). If you want to use this function, you first need to have the _blast+_ software installed in your laptop/system. To do this, you need to install the software from [here](ftp://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/.).
 
 * If you are using Linux, you can follow [these steps](https://www.ncbi.nlm.nih.gov/books/NBK569861/#intro_Installation.RedHat_Linux); if you have super user rights, you can try:
 ```
