@@ -181,7 +181,19 @@ If we inspect the output of baits_ex8$baits for e.g. NC_027323.1,
 ```
 baits_ex8$baits$NC_027323.1
 ```
-we can see that 6 baits have been generated: 3 baits (corresponding to the 3x tiling that we have indicated as an argument) that are targeting the target of interest located in base pair position "23569627" in the "candidateSNPs_tutorial.txt" file, and other 3 baits targeting the target in base pair position "30245314". Within each sets of 3 baits, the starting positions differ between each bait, even for the same target, where the target of interest is placed somewhere along the interval. 
+we can see that 6 baits have been generated for this sequence: 3 baits (corresponding to the 3x tiling that we have indicated as an argument) that are targeting the target of interest located in base pair position "23569627" in the "candidateSNPs_tutorial.txt" file, and other 3 baits targeting the target in base pair position "30245314". Within each sets of 3 baits, the starting positions differ between each bait, even for the same target, where the target of interest is placed somewhere along the interval. 
+
+Similarly, for the regions:
+```
+baits_ex9 <- do_baits(n=50, size=100,  database = "example_data/ICSASG_v2_tutorial.fa", 
+                         regions= "example_data/candidateGenes_tutorial.txt",
+                         regions.prop=1, seed=8558, regions.tiling=3)
+```
+If we inspect the output of baits_ex9$baits, this time, for e.g. NC_027325.1,
+```
+baits_ex9$baits$NC_027325.1
+```
+9 baits have been generated for this area (out of the 50 baits that we indicated for all the chromosomes), targeting 3 different region areas in "candidateGenes_tutorial.txt": these region areas that have been targeted are region that expands from base pair (1) 38686776 to 38686896; (2) 38687852 to 38687972; and (3) 40137273 to 40137393. Note that, as explained above, the baits do not expand the limits of those intervals and have different starting positions within the intervals.
 
 ## Blasting your baits
 
