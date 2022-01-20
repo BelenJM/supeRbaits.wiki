@@ -2,7 +2,7 @@
 
 ![](https://github.com/BelenJM/supeRbaits/blob/master/figure2.jpg)
 
-_supeRbaits_ is a R-package that allows researchers and practicioners to design baits for capture sequencing experiments. You can read more about the article in the current [pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits).
+_supeRbaits_ is an R-package that allows researchers and practicioners to design baits for capture sequencing experiments. You can read more about the article in the current [pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits).
 
 The Wiki Page of _supeRbaits_ contains:
 
