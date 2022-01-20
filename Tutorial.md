@@ -98,13 +98,43 @@ baits_ex2 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tuto
 Note that the baits that will fall within the exclusions' areas won't be stored under "$excluded_baits".
 
 ## Generating the bait set including areas or points of interest
+
 If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ too. In this case, we can specify how many or in what proportion from the total number of baits we want the baits that fall within the targets' area. For example, say we want to generate 50% of baits within targets, and 50% of random baits, we'll use _supeRbaits_ like this (note that we have added the _seed_ argument which is a random seed so users can reproduce the exact results):
 ```
 baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
-                          targets.prop = 0.5,
+                          targets.prop = 0.25,
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
 ```
+We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits, with 25% of baits falling in region areas. Same principle:
+```
+baits_ex4 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
+                          regions= "example_data/candidateGenes_tutorial.txt",
+                          regions.prop = 0.25,
+                          exclusions = "example_data/repeatMasker_tutorial.txt", seed = 12354)
+```
+
+Finally, it is possible to combine all the information together. For instance:
+```
+baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
+                         regions= "example_data/candidateGenes_tutorial.txt",
+                         targets = "example_data/candidateSNPs_tutorial.txt",
+                         exclusions = "example_data/repeatMasker_tutorial.txt")
+```
+One question that could arise (and that we were asked by a reviewer during the review process of the article/this R package) is _what would happen when the region of interest causes the baits to not be distributed evenly?_. For instance, let's say the region is of a certain length (e.g. 210 bp) and we want to design 120-bp long baits, with 4x tiling: _what would happen to the last 10 bp?_ In that case, the “region”-baits will be put entirely inside the region. At the moment, if the bait size does not fit the region (e.g. if it goes beyond the last 10 bp), that "region"-bait will be excluded by _supeRbaits_. For regions that are smaller than the bait size, we recommend setting a “target”-bait instead. Example: Having a region between bp 50 and 100, with baits of size 20, would produce up to 32 region baits (first one would be 50-69 and last would be 81-100). From these, the user can select the baits that fit what it is needed.
+
+## Playing with the proportion of baits and tiling
+
+You can define the proportion of baits from the total baits (_n_) that you want to be designed in these regions/targets, using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
+
+For instance,
+```
+baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
+                          targets = "example_data/candidateSNPs_tutorial.txt",
+                          targets.prop = 0.50,
+                          exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
+```
+
 To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. Let's have a look at the different chromosomes:
 ```
 type_bait_ex3 <- sapply(baits_ex3$baits, `[[`, 'bait_type')
@@ -131,43 +161,6 @@ table(type_bait_ex4$NC_027324.1) # random: 55; region: 132
 table(type_bait_ex4$NC_027325.1) # region: 187
 ```
 You might have noticed that there are some baits that have been generated in random areas where we indicated to exclusively design baits under regions. This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex4_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
-
-Finally, it is possible to combine all the information together. For instance:
-```
-baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         targets = "example_data/candidateSNPs_tutorial.txt",
-                         exclusions = "example_data/repeatMasker_tutorial.txt")
-```
-
-One question that could arise (and that we were asked by a reviewer during the review process of the article/this R package) is _what would happen when the region of interest causes the baits to not be distributed evenly?_. For instance, let's say the region is of a certain length (e.g. 210 bp) and we want to design 120-bp long baits, with 4x tiling: _what would happen to the last 10 bp?_ In that case, the “region”-baits will be put entirely inside the region. At the moment, if the bait size does not fit the region (e.g. if it goes beyond the last 10 bp), that "region"-bait will be excluded by _supeRbaits_. For regions that are smaller than the bait size, we recommend setting a “target”-bait instead. Example: Having a region between bp 50 and 100, with baits of size 20, would produce up to 32 region baits (first one would be 50-69 and last would be 81-100). From these, the user can select the baits that fit what it is needed.
-
-## Playing with the proportion of baits and tiling
-
-You can define the proportion of baits from the total baits (_n_) that you want to be designed in these regions/targets, using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
-
-For instance:
-```
-baits_ex6 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         regions.prop = 0.5,
-                         targets = "example_data/candidateSNPs_tutorial.txt",
-                         targets.prop = 0.5,
-                         exclusions = "example_data/repeatMasker_tutorial.txt",
-                         gc = c(0.35, 0.55))
-```
-
-If we want to select more baits to fall within the regions than within the targets, we simply change the proportions:
-```
-baits_ex7 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         regions.prop = 0.75,
-                         targets = "example_data/candidateSNPs_tutorial.txt",
-                         targets.prop = 0.25,
-                         exclusions = "example_data/repeatMasker_tutorial.txt",
-                         gc = c(0.35, 0.55))
-```
-
 
 Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area of interest. For example, in targets, typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database. You can include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
 
