@@ -29,10 +29,7 @@ The second function of _supeRbaits_ is _blast_baits()_, which allows the user to
 sudo apt install ncbi-blast+
 ```
 
-* For Windows, you need to make sure that R finds the executable. You do this by first locating the path to the executable "blastn" in your own system (e.g. C:/Program Files/NCBI/blast-2.12.0+/bin), and then include the path in R by using:
-```
-Sys.setenv(PATH = paste(Sys.getenv("PATH"), "C:/your/own/path", sep= .Platform$path.sep)) # remember to include your own path ;)
-```
+* For Windows, you need to make sure that R finds the executable. You could do this by first locating the path to the executable "blastn" in your own system (e.g. C:/Program Files/NCBI/blast-2.12.0+/bin), and then include the path in R by using the _Sys.setenv()_ function in _R_.
 
 If the path is not correct, or blast+ is not correctly installed, _supeRbaits_ will notify you with the following message "_Error: Executable for makeblastdb not found! Please make sure that the software is correctly installed and, if necessary, path variables are set._" when trying to run _blast_baits()_.
 
