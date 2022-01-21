@@ -102,33 +102,34 @@ Note that the baits that will fall within the exclusions' areas won't be stored 
 
 ## Generating the bait set including areas or points of interest
 
-If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ to generate baits in those areas. We can specify in what proportion from the total number of baits we want baits to fall within those targets, by using the argument _targets.prop_ (see the next section for more details into this argument). For example, if we want to generate 25% of the total baits (_n_ = 1000) within targets, we'll use _supeRbaits_ like this (note that we have added the _seed_ argument which is a random seed so users can reproduce the exact results):
+If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ to generate baits in those areas. It is needed to specify in what proportion from the total number of baits we want baits to fall within those targets, by using the argument _targets.prop_ (see the next section for more details into this argument). For example, if we want to generate 25% of the total baits (_n_ = 1000) within targets, we'll use _supeRbaits_ like this:
 ```
 baits_ex3 <- do_baits(n=1000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
                           targets.prop = 0.25,
-                          exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
+                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
 We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits, with 25% of baits falling in region areas using the _regions.prop_ argument. Same principle:
 ```
 baits_ex4 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           regions= "example_data/candidateGenes_tutorial.txt",
                           regions.prop = 0.25,
-                          exclusions = "example_data/repeatMasker_tutorial.txt", seed = 12354)
+                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
 Note that baits will never go beyond the interval of a region (see the section below for more information on this).
  
-Finally, it is possible to combine all the information together. For instance:
+Finally, it is possible to combine all the information together. Let's generate 1000 baits, from which we want 25% to fall within the region areas and 25% within targets:
 ```
-baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         targets = "example_data/candidateSNPs_tutorial.txt",
+baits_ex5 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
+                         regions= "example_data/candidateGenes_tutorial.txt", regions.prop = 0.25,
+                         targets = "example_data/candidateSNPs_tutorial.txt", targets.prop = 0.25,
                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
+An important note is that, without specifying _targets.prop_ or _regions.prop_, baits will all fall under random areas even if we specify a file under _targets_ or _regions_ arguments.
 
 ## Playing with the proportion of baits and tiling
 
-As mentioned in the section above, you can define the proportion of baits from the total baits (_n_) that you want to be designed in regions/targets by using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
+As mentioned in the section above, you can define the proportion of baits from the total baits (_n_) that you want to be designed in regions/targets by using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). We will use the _seed_ argument for the following exercises, which is a random seed, so users can reproduce the exact results.
 
 For instance, let's design 50% of baits within targets:
 ```
