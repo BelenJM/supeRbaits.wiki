@@ -73,7 +73,11 @@ hello_baits$baits
 hello_baits$excluded_baits
 hello_baits$input.summary
 ```
-The part "$baits" contains the characteristics of each bait per sequence/chromosome/scaffold. Under "$excluded_baits" one can find a list of the baits that have been discarded (due to the thresholds we have set, e.g. GC content, see below). Under "$baits" one can access the baits that have been generated under each sequence/chromosome/scaffold. If regions or targets have been specified, we would be able to see the type of bait for each bait (e.g. if it is a “random”, “target” or “region” bait); otherwise, all the baits will appear under the category "random". The output of "$baits" also contains a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); counts of each nucleotide type (no_A; no_T; no_G; no_C), unknown bases (no_UNK), counts of AT (no_AT) or GC (no_GC) and percentage of GC content (pGC).
+The part "$baits" contains the characteristics of each bait per sequence/chromosome/scaffold. Let's have a look at the output of the first 3 baits of the NC_027308.1 sequence:
+```
+hello_baits$baits$NC_027308.1[1:3,]
+```
+The column bait_type will indicate the type of bait (e.g. if it is a “random”, “target” or “region” bait); if no targets/regions areas have been indicated, all the baits will appear under the category "random", as in _hello_baits_ example. The output of "$baits" also contains the start and end position of the bait (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); counts of each nucleotide type (no_A; no_T; no_G; no_C), unknown bases (no_UNK), counts of AT (no_AT) or GC (no_GC) and percentage of GC content (pGC).
 
 The "$excluded_baits" part of the output will contain sequences that have been filtered out as part of the filtering criteria in the command. For instance, here _supeRbaits_ will store sequences that have lower or higher content of GC bases than we have specified to _supeRbaits_ under the _gc_ argument. See the following section for more information. In the _hello_baits_ example, this part of the output is empty, as we did not specify to _supeRbaits_ what we wanted the _GC_ filter (the _gc_ argument was not used) so all baits were stored under "$baits".
 
