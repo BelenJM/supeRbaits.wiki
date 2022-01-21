@@ -125,9 +125,9 @@ baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tuto
 
 ## Playing with the proportion of baits and tiling
 
-You can define the proportion of baits from the total baits (_n_) that you want to be designed in these regions/targets, using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
+As mentioned in the section above, you can define the proportion of baits from the total baits (_n_) that you want to be designed in regions/targets by using the argument _regions.prop_ (for regions) and _targets.prop_ (for targets). If the percentage of each type of regions and targets of interest does not amount to 100%, _supeRbaits_ will fill the remaining baits with randomly-placed baits along the genome (always avoiding the exclusion zones). 
 
-For instance,
+For instance, let's design 50% of baits within targets:
 ```
 baits_ex6 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
@@ -135,7 +135,7 @@ baits_ex6 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tu
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
 ```
 
-To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. Let's have a look at the different chromosomes:
+To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. (around 50% of random and target baits). Let's have a look at the different sequences:
 ```
 type_bait_ex6 <- sapply(baits_ex6$baits, `[[`, 'bait_type')
 table(type_bait_ex6$NC_027308.1) # random: 2450; target: 2450
@@ -143,7 +143,7 @@ table(type_bait_ex6$NC_027323.1) # random: 841; target: 840
 table(type_bait_ex6$NC_027324.1) # random: 896; target: 895
 table(type_bait_ex6$NC_027325.1) # random: 814; target: 814
 ```
-Because we have not indicated _supeRbaits_ the _min.per.seq_ argument, remember that _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size. That's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits.
+And we can see that it is actually the case. Some sequences have more baits than others - why is this? Because we have not indicated _supeRbaits_ the _min.per.seq_ argument, remember that _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size. That's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits.
 
 We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits exclusively in the regions' area, so we'll indicate that we want 100% of the baits in regions (_regions.prop_= 1). Same principle:
 ```
@@ -160,7 +160,7 @@ table(type_bait_ex7$NC_027323.1) # random: 83; region: 88
 table(type_bait_ex7$NC_027324.1) # random: 55; region: 132
 table(type_bait_ex7$NC_027325.1) # region: 187
 ```
-You might have noticed that there are some baits that have been generated in random areas where we indicated to exclusively design baits under regions. This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex7_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
+Why has _supeRbaits_ design some baits in random areas where we indicated to *exclusively* design baits under regions? This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex7_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
 
 Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area of interest. For example, in targets, typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database. You can include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
 
