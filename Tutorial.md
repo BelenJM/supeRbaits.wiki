@@ -32,12 +32,11 @@ setwd("your/own/path/") # to be changed with your own path ;)
 
 ## Giving a first try
 
-_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 1000 baits of 100-bp long from the reference. To do this, we will make use of the arguments _n_ (number of total baits) and _n.per.seq_ (number of baits per sequence). 
+_do_baits()_ is the main function of _supeRbaits_. This function has a set of different arguments that the user can utilize to create the set of baits. To start off, let's exemplify how to generate a sample of 1000 baits of 100-bp long from the reference. 
 
-With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set. With the _size_ option, we set up the length (in base pairs) of the baits. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the DNA sequence itself). The database included within the tutorial dataset, i.e. the sub-selected reference genome of the Atlantic salmon ("ICSASG_v2_tutorial.fa"), consists on 4 chromosomes, i.e. 4 sequences (in _supeRbaits_ terms). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
+With the _n_ option, you can specify the overall number of total baits you would like to generate in your bait set, e.g. 1000. With the _size_ option, we set up the length (in base pairs or bp) of the baits, e.g. 100 bp. Your reference (the input to database) is usually a reference genome or transcriptome, or any other type of genomic information in FASTA format. Every two rows in the reference make reference to a contig or chromosome, or in _supeRbaits_' terms, a sequence (the first line is usually the name of the sequence/contig/chromosome, that is introduced by '>', and the second line is the DNA sequence itself). The database included within the tutorial dataset, i.e. the sub-selected reference genome of the Atlantic salmon ("ICSASG_v2_tutorial.fa"), consists on 4 chromosomes, i.e. 4 sequences (in _supeRbaits_ terms). With the _n_ option, the baits will be distributed around the sequences proportionally to the sequences’ size.
 
 To simply get started, we can type the following command:
-
 ```
 do_baits(n=1000, size= 100, database = "example_data/ICSASG_v2_tutorial.fa")
 ```
