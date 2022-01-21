@@ -99,21 +99,22 @@ Note that the baits that will fall within the exclusions' areas won't be stored 
 
 ## Generating the bait set including areas or points of interest
 
-If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ too. In this case, we can specify how many or in what proportion from the total number of baits we want the baits that fall within the targets' area. For example, say we want to generate 50% of baits within targets, and 50% of random baits, we'll use _supeRbaits_ like this (note that we have added the _seed_ argument which is a random seed so users can reproduce the exact results):
+If we have specific targets where we want to generate baits on, e.g. SNPs, we can feed this information to _supeRbaits_ to generate baits in those areas. We can specify in what proportion from the total number of baits we want baits to fall within those targets, by using the argument _targets.prop_ (see the next section for more details into this argument). For example, if we want to generate 25% of the total baits (_n_ = 1000) within targets, we'll use _supeRbaits_ like this (note that we have added the _seed_ argument which is a random seed so users can reproduce the exact results):
 ```
-baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex3 <- do_baits(n=1000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
                           targets.prop = 0.25,
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
 ```
-We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits, with 25% of baits falling in region areas. Same principle:
+We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits, with 25% of baits falling in region areas using the _regions.prop_ argument. Same principle:
 ```
 baits_ex4 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           regions= "example_data/candidateGenes_tutorial.txt",
                           regions.prop = 0.25,
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed = 12354)
 ```
-
+Note that baits will never go beyond the interval of a region (see the section below for more information on this).
+ 
 Finally, it is possible to combine all the information together. For instance:
 ```
 baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
@@ -121,7 +122,6 @@ baits_ex5 <- do_baits(n=10000, size=100, database = "example_data/ICSASG_v2_tuto
                          targets = "example_data/candidateSNPs_tutorial.txt",
                          exclusions = "example_data/repeatMasker_tutorial.txt")
 ```
-One question that could arise (and that we were asked by a reviewer during the review process of the article/this R package) is _what would happen when the region of interest causes the baits to not be distributed evenly?_. For instance, let's say the region is of a certain length (e.g. 210 bp) and we want to design 120-bp long baits, with 4x tiling: _what would happen to the last 10 bp?_ In that case, the “region”-baits will be put entirely inside the region. At the moment, if the bait size does not fit the region (e.g. if it goes beyond the last 10 bp), that "region"-bait will be excluded by _supeRbaits_. For regions that are smaller than the bait size, we recommend setting a “target”-bait instead. Example: Having a region between bp 50 and 100, with baits of size 20, would produce up to 32 region baits (first one would be 50-69 and last would be 81-100). From these, the user can select the baits that fit what it is needed.
 
 ## Playing with the proportion of baits and tiling
 
@@ -129,7 +129,7 @@ You can define the proportion of baits from the total baits (_n_) that you want 
 
 For instance,
 ```
-baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex6 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           targets = "example_data/candidateSNPs_tutorial.txt",
                           targets.prop = 0.50,
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
@@ -137,30 +137,30 @@ baits_ex3 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tu
 
 To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. Let's have a look at the different chromosomes:
 ```
-type_bait_ex3 <- sapply(baits_ex3$baits, `[[`, 'bait_type')
-table(type_bait_ex3$NC_027308.1) # random: 2450; target: 2450
-table(type_bait_ex3$NC_027323.1) # random: 841; target: 840
-table(type_bait_ex3$NC_027324.1) # random: 896; target: 895
-table(type_bait_ex3$NC_027325.1) # random: 814; target: 814
+type_bait_ex6 <- sapply(baits_ex6$baits, `[[`, 'bait_type')
+table(type_bait_ex6$NC_027308.1) # random: 2450; target: 2450
+table(type_bait_ex6$NC_027323.1) # random: 841; target: 840
+table(type_bait_ex6$NC_027324.1) # random: 896; target: 895
+table(type_bait_ex6$NC_027325.1) # random: 814; target: 814
 ```
 Because we have not indicated _supeRbaits_ the _min.per.seq_ argument, remember that _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size. That's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits.
 
 We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits exclusively in the regions' area, so we'll indicate that we want 100% of the baits in regions (_regions.prop_= 1). Same principle:
 ```
-baits_ex4 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
+baits_ex7 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
                           regions= "example_data/candidateGenes_tutorial.txt",
                           regions.prop = 1,
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed = 12354)
 ```
-As we did for _baits_ex3_, let's check the number of bait types in each chromosome:
+As we did for _baits_ex6_, let's check the number of bait types in each chromosome:
 ```
-type_bait_ex4 <- sapply(baits_ex4$baits, `[[`, 'bait_type')
-table(type_bait_ex4$NC_027308.1) # region: 455
-table(type_bait_ex4$NC_027323.1) # random: 83; region: 88
-table(type_bait_ex4$NC_027324.1) # random: 55; region: 132
-table(type_bait_ex4$NC_027325.1) # region: 187
+type_bait_ex7 <- sapply(baits_ex7$baits, `[[`, 'bait_type')
+table(type_bait_ex7$NC_027308.1) # region: 455
+table(type_bait_ex7$NC_027323.1) # random: 83; region: 88
+table(type_bait_ex7$NC_027324.1) # random: 55; region: 132
+table(type_bait_ex7$NC_027325.1) # region: 187
 ```
-You might have noticed that there are some baits that have been generated in random areas where we indicated to exclusively design baits under regions. This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex4_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
+You might have noticed that there are some baits that have been generated in random areas where we indicated to exclusively design baits under regions. This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex7_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
 
 Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area of interest. For example, in targets, typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database. You can include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
 
@@ -186,7 +186,7 @@ If we inspect the output of baits_ex9$baits, this time, for e.g. NC_027325.1,
 ```
 baits_ex9$baits$NC_027325.1
 ```
-9 baits have been generated for this area (out of the 50 baits that we indicated for all the chromosomes), targeting 3 different region areas in "candidateGenes_tutorial.txt": these region areas that have been targeted are region that expands from base pair (1) 38686776 to 38686896; (2) 38687852 to 38687972; and (3) 40137273 to 40137393. Note that, as explained above, the baits do not expand the limits of those intervals and have different starting positions within the intervals.
+9 baits have been generated for this area (out of the 50 baits that we indicated for all the chromosomes), targeting 3 different region areas in "candidateGenes_tutorial.txt": these region areas that have been targeted are region that expands from base pair (1) 38686776 to 38686896; (2) 38687852 to 38687972; and (3) 40137273 to 40137393. As mentioned above, note that the baits have different starting positions within the intervals and never expand the limits of the intervals. So what would happen if the size of a region is not long enough to locate all the tiling we indicate _supeRbaits_? For instance, let's say the region is of a certain length (e.g. 210 bp) and we want to design 120-bp long baits, with 4x tiling: _what would happen to the last 10 bp?_ In that case, the region-baits will be put entirely inside the region. If the bait size does not fit the region (e.g. if it goes beyond the last 10 bp), that region-bait will be discarded by _supeRbaits_. For regions that are smaller than the bait size, we recommend setting a target-bait instead. Example: Having a region between bp 50 and 100, with baits of size 20, would produce up to 32 region baits (first one would be 50-69 and last would be 81-100). From these, the user can select the baits that fit what it is needed.
 
 ## Blasting your baits
 
@@ -224,18 +224,18 @@ blastn [-h] [-help] [-import_search_strategy filename]
     [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
     [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
 ```
-For instance, the user could run _blast_baits_ using default parameters with the line of code below. 
+For instance, the user could run _blast_baits_ using default parameters with the line of code below, using the output from _baits_ex7_. 
 ```
-baits_ex8_blasted <- blast_baits(baits_ex7)
+baits_ex7_blasted <- blast_baits(baits_ex7)
 ```
 Note that _supeRbaits_ is merely an interface for _blast+_, there may appear some warnings when running this function that are related to warnings from _blast+_ itself; these warnings are written as "Warning: [blastn]" following some piece of information (_e.g. "Warning: [blastn] lcl|Query_6587 6587: Warning: Could not calculate ungapped Karlin-Altschul parameters due to an invalid query sequence or its translation. Please verify the query sequence(s) and/or filtering options_). Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation, so the user can correctly interpret the results. _supeRbaits_ relies on the user to know how to use _blast+_ and to understand its warnings.
 
 The output of _blast_baits()_ adds an extra column to the output of _do_baits()_ (column "n_matches"). This column refers to the number of regions where each generated bait blasts to the provided reference genome. This new column will allow the user to decide which baits they want to keep based on the blast results, and this can be easily done using R. For instance, if the user would like to keep only baits in NC_027308.1 that blast 1 time to the genome this command could be used:
 
 ```
-baits_ex8_keep <- baits_ex8_blasted$baits$NC_027308.1[baits_ex8_blasted$baits$NC_027308.1$n_matches == 1,]
+baits_ex7_keep <- baits_ex7_blasted$baits$NC_027308.1[baits_ex7_blasted$baits$NC_027308.1$n_matches == 1,]
 ```
 or by using:
 ```
-subset(baits_ex8_blasted$baits$NC_027308.1, n_matches==1)
+subset(baits_ex7_blasted$baits$NC_027308.1, n_matches==1)
 ```
