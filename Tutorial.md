@@ -139,7 +139,7 @@ baits_ex6 <- do_baits(n=10000, size = 100, database = "example_data/ICSASG_v2_tu
                           exclusions = "example_data/repeatMasker_tutorial.txt", seed=1258)
 ```
 
-To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument. (around 50% of random and target baits). Let's have a look at the different sequences:
+To check the number of bait types, we can type the command below, where it should reflect the proportion that we indicated in the _targets.prop_ argument (around 50% of random and target baits). Let's have a look at the different sequences:
 ```
 type_bait_ex6 <- sapply(baits_ex6$baits, `[[`, 'bait_type')
 table(type_bait_ex6$NC_027308.1) # random: 2450; target: 2450
@@ -166,13 +166,13 @@ table(type_bait_ex7$NC_027325.1) # region: 187
 ```
 Why has _supeRbaits_ design some baits in random areas where we indicated to *exclusively* design baits under regions? This is not a bug: if _supeRbaits_ does not have enough "space" within a region of a sequence, it will automatically assign the remaining number of baits that should go in that sequence to random baits. So that is why in the _baits_ex7_ output, in chromosomes NC_027323.1 and NC_027324.1 _supeRbaits_ also assigned baits in random areas. The total sum of all baits should be _n_=1000, which it is. The take-home message is that _supeRbaits_ will shift percentages to random if/when needed, i.e. if targets/regions are too small to fit the desired number of baits at the requested bait sizes.
 
-Tiling allows you to include more coverage on a specific region, as you can add design more than 1 bait in one specific area of interest. For example, in targets, typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP) where you know their position at the genomic database. You can include tiling using the argument _regions.tiling_ (for the regions: areas of interest) and _targets.tiling_ (for the targets: SNPs or single nucleotides of interest).
+Tiling allows you to include more coverage on a specific region, as you can design more than 1 bait in one specific area of interest. For example, in targets, which are typically one base-pair or nucleotide that contain a Single Nucleotide Polymorphisms (SNP). You can include tiling using the argument _targets.tiling_ (for the targets) or _regions.tiling_ (for the regions). 
 
-As an example, if we want to generate a set of baits in a target area with 3x tiling, we can use:
+As an example, if we want to generate a set of 50 baits in a target area with 3x tiling, we can use:
 ```
 baits_ex8 <- do_baits(n=50, size=100, database = "example_data/ICSASG_v2_tutorial.fa", 
-                         targets = "example_data/candidateSNPs_tutorial.txt",
-                         targets.tiling=3, targets.prop=1, seed=8558)
+                         targets = "example_data/candidateSNPs_tutorial.txt", targets.prop=1, targets.tiling=3, 
+                         exclusions = "example_data/repeatMasker_tutorial.txt", seed=8558)
 ```
 If we inspect the output of baits_ex8$baits for e.g. NC_027323.1,
 ```
@@ -183,8 +183,8 @@ we can see that 6 baits have been generated for this sequence: 3 baits (correspo
 Similarly, for the regions:
 ```
 baits_ex9 <- do_baits(n=50, size=100,  database = "example_data/ICSASG_v2_tutorial.fa", 
-                         regions= "example_data/candidateGenes_tutorial.txt",
-                         regions.prop=1, seed=8558, regions.tiling=3)
+                         regions= "example_data/candidateGenes_tutorial.txt", regions.prop=1, regions.tiling=3,
+                         exclusions = "example_data/repeatMasker_tutorial.txt", seed=8558)
 ```
 If we inspect the output of baits_ex9$baits, this time, for e.g. NC_027325.1,
 ```
