@@ -89,7 +89,7 @@ The "$excluded_baits" part of the output will contain, for example, sequences th
 ```
 baits_ex1 <- do_baits(n.per.seq=10000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
 ```
-The baits that have a lower or higher content of GC bases than the range specified in the _gc_ argument will be filtered out by _supeRbaits_. The filtered baits can be found under "$excluded_baits". It is useful to have them stored at this stage so one can see, if interested, the proportion of potential baits that passed the GC criteria vs. the total amount.
+The baits that have a lower or higher content of GC bases than the range specified in the _gc_ argument will be filtered out by _supeRbaits_. The filtered baits can be found under "$excluded_baits". It is useful to have them stored at this stage so one can see, if interested, the proportion of potential baits that passed the GC criteria vs. the total amount. The information stored in "$excluded_baits" follows the same structure as for "$baits".
 
 ## Generating the bait set excluding certain areas
 
