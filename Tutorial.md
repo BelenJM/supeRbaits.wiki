@@ -25,7 +25,7 @@ samtools faidx GCF_000233375.1_ICSASG_v2_genomic.fa NC_027323.1 >> ICSASG_v2_sel
 
 For the tutorial, we have also sub-selected the regions ("candidateGenes_tutorial.txt")  and the SNPs ("candidateSNPs_tutorial.txt") for the chromosomes that we are interested in designing baits on, as well as the areas that we would like to exclude from the bait area ("repeatMasker_tutorial.txt"), respectively.
 
-For the purpose of the tutorial, download the files and place them in a folder called "example_data" at your preferred location in your laptop, e.g. PATH="home/user/Documents/". Remember to indicate your path in _R_ so it finds the files that you have just stored. You can do that by using the _setwd_ command in _R_:
+For the purpose of the tutorial, download the files and place them in a folder called "example_data" at your preferred location in your laptop, e.g. PATH="home/user/Documents/", where the folder "example_data" is located. Remember to indicate your path in _R_ so it finds the folder with the files that you have just stored. You can do that by using the _setwd_ command in _R_:
 ```
 setwd("your/own/path/") # to be changed with your own path ;)
 ```
