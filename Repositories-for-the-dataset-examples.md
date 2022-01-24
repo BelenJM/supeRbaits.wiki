@@ -7,9 +7,9 @@ Here you can find the references where to download the datasets where we found t
 * Areas of exclusion: the RepeatMasker file can be downloaded from [NCBI](https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/233/375/GCA_000233375.4_ICSASG_v2/), file name "GCA_000233375.4_ICSASG_v2_rm.out.gz". We downloaded it on November 2016. From this file we extracted the chromosome name (column 6), position_Begin and position_End (columns 7 and 8) within the chromosome and saved it for further use. 
 
 * Regions of interest: these were genes of interest or regions with known Quantitative Trait Loci (QTL): 
-> -Related to growth (Baranski, Moen, & Våge, 2010; H.-Y. Tsai et al., 2015; H. Y. Tsai et al., 2015);
+> -Related to growth ([Baranski, Moen, & Våge, 2010](https://pubmed.ncbi.nlm.nih.gov/20525320/) and [Tsai et al., 2015](https://bmcgenomdata.biomedcentral.com/articles/10.1186/s12863-015-0215-y)
 
-> -Susceptibility to pancreatic disease (Gonen et al., 2015); or infectious pancreatic necrosis (R. D. Houston et al., 2010; Ross D. Houston et al., 2012; Moen, Baranski, Sonesson, & Kjøglum, 2009; Moen et al., 2015)
+> -Susceptibility to pancreatic disease ([Gonen et al., 2015](https://pubmed.ncbi.nlm.nih.gov/25990876/)); or infectious pancreatic necrosis ([Houston et al., 2010](https://pubmed.ncbi.nlm.nih.gov/19935825/); [Houston et al., 2012](https://pubmed.ncbi.nlm.nih.gov/22702806/); [Moen, Baranski, Sonesson, & Kjøglum, 2009](https://pubmed.ncbi.nlm.nih.gov/19664221/); [Moen et al., 2015](https://pubmed.ncbi.nlm.nih.gov/26041276/))
 
 > -Genes related to survival in the wild ([Besnier et al., 2015](https://www.nature.com/articles/hdy201515))
 
@@ -18,13 +18,13 @@ Here you can find the references where to download the datasets where we found t
 
 > -List of SNPs identified as related to parasite-driven evolution in Atlantic salmon ([Zueva et al., 2014](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0091672));
 
-> -Growth-related traits(Gutierrez, Yáñ Ez, Fukui, Swift, & Davidson, 2015; Vasemägi, Kahar, & Ozerov, 2016); 
+> -Growth-related traits([Gutierrez, Yáñez, Fukui, Swift, & Davidson, 2015](https://pubmed.ncbi.nlm.nih.gov/25757012/); [Vasemägi, Kahar, & Ozerov, 2016](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2435.12635)); 
 
-> -Inmune-related areas [Kjærner-Semb et al., 2016]();
+> -Inmune-related areas [Kjærner-Semb et al., 2016](https://pubmed.ncbi.nlm.nih.gov/27515098/);
 
-> -Hatchery-related environment or differentiation between wild/hatchery individuals (Karlsson, Moen, Lien, Glover, & Hindar, 2011; Pritchard et al., 2016).
+> -Hatchery-related environment or differentiation between wild/hatchery individuals ([Karlsson et al., 2011](https://pubmed.ncbi.nlm.nih.gov/21429178/); [Pritchard et al., 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4999531/)).
 
-> -Specific SNPs from SNP chips (e.g. Karlsson et al. 2011), included the ones known to be linked to age of maturation at sea (Barson et al., 2015)
+> -Specific SNPs from SNP chips (e.g. [Karlsson et al., 2011](https://pubmed.ncbi.nlm.nih.gov/21429178/)), included the ones known to be linked to age of maturation at sea ([Barson et al., 2015](https://www.nature.com/articles/nature16062))
 
 * Random areas: baits on this category were designed using the whole-genome excluding the masked regions.
 
