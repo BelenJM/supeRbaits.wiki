@@ -147,7 +147,7 @@ table(type_bait_ex6$NC_027323.1) # random: 88; target: 88
 table(type_bait_ex6$NC_027324.1) # random: 92; target: 91
 table(type_bait_ex6$NC_027325.1) # random: 74; target: 74
 ```
-And we can see that it is actually the case. Some sequences have more baits than others - why is this? Because we have not indicated _supeRbaits_ the _min.per.seq_ argument, remember that _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size. That's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits.
+And we can see that it is actually the case. In the example above, we notice that some sequences have more baits than others - why is this? It is because _supeRbaits_ will distribute baits around the sequences proportionally to the sequences’ size; that's why we observe that _supeRbaits_ is assigning proportionally more baits to the largest sequence, i.e. NC_027308.1, for both random and target baits. If we wanted a minimum number of baits per sequence we could have added the _min.per.seq_ argument, or used the _n.per.seq_ instead. 
 
 We can also do similar as above but for region areas, e.g. genic areas. In this case, we want to generate a bait panel of a 1000 baits exclusively in the regions' area, so we'll indicate that we want 100% of the baits in regions (_regions.prop_= 1). Same principle:
 ```
