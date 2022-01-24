@@ -10,7 +10,7 @@ help("supeRbaits")
 ```
 More comprehensive documentation is available here in this GitHub wiki. Further information and the background/guidelines to design the baits can be found in the [pre-print](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits).
 
-If you have further questions about the use of _supeRbaits_ or you want to report a bug, please contact us via GitHub, or post your questions in Issues, also via GitHub. This way more users will benefit from the answers and discussion posted there.
+If you have further questions about the use of _supeRbaits_ or you want to report a bug, please post those in Issues via GitHub. This way more users will benefit from the answers and discussion posted there.
 
 ## Preparing the input files
 
