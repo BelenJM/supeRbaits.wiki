@@ -1,18 +1,24 @@
-supeRbaits provides an output with different information stores in different objects. To visualize the output, you can first store the output from supeRbaits under a specific name, and then you can manipulate it and see the different parts: baits, excluded_baits and input.summary:
+_supeRbaits_ provides an output with different pieces of information. To visualize the output, you can first store the output from _supeRbaits_ under an R object, so it is easier to manipulate it and explore its different parts: _baits_, _excluded_baits_ and _input.summary_. 
 
-Let's give an example by running a simple run in _supeRbaits_:
+For instance, let's generate 100 baits per sequence, 100-base pairs long, in our database. We will store the output under the object name 'hello_baits'. We do this by using the following command:
 ```
-# we store the output under the name "hello_baits"
-hello_baits <- do_baits(n.per.seq=100, database = "ICSASG_v2_tutorial.fa")
+hello_baits <- do_baits(n.per.seq=100, size=100, database = "example_data/ICSASG_v2_tutorial.fa")
+```
 
-# the output consists on different parts:
+The output consists on different parts, which can be explored by typing:
+```
 hello_baits$baits
 hello_baits$excluded_baits
 hello_baits$input.summary
 ```
+The part '$baits' contains the characteristics of each bait per sequence/chromosome/scaffold. Let's have a look at the output of the first 3 baits of the NC_027308.1 sequence:
+```
+hello_baits$baits$NC_027308.1[1:3,]
+```
+The column bait_type refers to the type of bait (e.g. if it is a 'random', 'target' or 'region' bait); if no targets/regions areas have been indicated, all the baits will appear under the category 'random', as in the _hello_baits_ example. Other columns in "$baits" are: the start and end position of the bait (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); the counts of each nucleotide type (no_A; no_T; no_G; no_C), the unknown bases (no_UNK), the counts of AT (no_AT) or GC (no_GC) and the percentage of GC content (pGC).
 
-The output stored under '$baits' contains the characteristics of each bait per sequence/chromosome/scaffold. Under '$excluded_baits' one can find a list of the baits that have been discarded (due to the thresholds we have set, e.g. GC content, see below). Under '$baits' one can access the baits that have been generated under each sequence/chromosome/scaffold. If regions or targets have been specified, we would be able to see the type of bait for each bait (e.g. if it is a 'random', 'target' or 'region' bait); otherwise, all the baits will appear under the category 'random'. The output of '$baits' also contains a summary of the elements of the bait, e.g start and end position (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); counts of each nucleotide type (no_A; no_T; no_G; no_C), unknown bases (no_UNK), counts of AT (no_AT) or GC (no_GC) and percentage of GC content (pGC).
+The '$excluded_baits' part of the output will contain sequences that have been filtered out as part of the filtering criteria in the command. For instance, here _supeRbaits_ will store sequences that have lower or higher content of GC bases than we have specified to _supeRbaits_ under the _gc_ argument. In the _hello_baits_ example, this part of the output is empty, as we did not specify to _supeRbaits_ what we wanted the _GC_ filter (the _gc_ argument was not used) so all baits were stored under '$baits'. See [this section of the Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial#filtering-for-gc-content) to learn more about how to set up a GC filter.
 
-Under '$input.summary' it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait).
+Under '$input.summary' it is possible to recall the information from the run and datasets (i.e. a summary of the sequence/chromosome/scaffold lengths, the different input files, and the size of desired bait). When we specify an exclusion, target or a region file, the information on those areas will be also included in '$input.summary$exclusions', '$input.summary$targets' and '$input.summary$regions'. Go to [this section of the Tutorial](https://github.com/BelenJM/supeRbaits/wiki/Tutorial#generating-the-bait-set-excluding-certain-areas) to read about how to set up exclusions areas where you don't want your baits to be, and [this other section](https://github.com/BelenJM/supeRbaits/wiki/Tutorial#generating-the-bait-set-including-areas-or-points-of-interest) to how to generate baits on target and region areas.
 
-If running the _blast_baits()_ function, an extra column ('n_matches') will be generated to the supeRbaits output under '$baits'. This column refers to the number of times that each bait has blasted the reference indicated in the function. Through the output of this column, the user can decide which baits they want to keep depending on their filtering criteria or research question.
+If running the _blast_baits()_ function, an extra column ('n_matches') will be generated to the _supeRbaits_ output under '$baits'. The new column 'n_matches' will show the number of times that each bait has blasted the reference indicated in the function _blast_baits()_ (the default reference is the reference used in the _do_baits()_ run that originated the input to _blast_baits()_. Through the output of this column, the user can decide which baits they want to keep depending on their filtering criteria or research question.
