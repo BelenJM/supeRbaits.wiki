@@ -1,4 +1,4 @@
-Quick overview and description of the options that can be used within the toolbox of _supeRbaits_ (see Table 1 in [Jimenez-Mena et al., 2021](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits)):
+Quick overview and description of the options that can be used within the toolbox of _supeRbaits_ (see Table 2 in [Jimenez-Mena et al., 2021](https://www.authorea.com/users/425076/articles/529987-fishing-for-dna-designing-baits-for-population-genetics-in-target-enrichment-experiments-guidelines-considerations-and-the-new-tool-superbaits)):
 
 _supeRbaits_ contain two functions: _do_baits()_ and _blast_baits()_
 
