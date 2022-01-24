@@ -1,6 +1,6 @@
 ## Introduction
 
-This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. We have included an example dataset from a "real" example to follow the tutorial. You can download the datasets from the [Zenodo repository](https://zenodo.org/record/5711324#.YZzbd9DMLcs). More information about the datasets and where we collected the data from can be found below. To install _supeRbaits_, follow the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation).
+This is the tutorial describing how to work with _supeRbaits_ and create your bait sets. We have included an example dataset from a "real" example to follow the tutorial. You can download the datasets from the [Zenodo repository](https://doi.org/10.5281/zenodo.5711324). More information about the datasets and where we collected the data from can be found below. To install _supeRbaits_, follow the instructions [here](https://github.com/BelenJM/supeRbaits/wiki/Installation).
 
 ## Getting help
 
