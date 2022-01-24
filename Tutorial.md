@@ -77,7 +77,7 @@ The part '$baits' contains the characteristics of each bait per sequence/chromos
 ```
 hello_baits$baits$NC_027308.1[1:3,]
 ```
-The column bait_type refers to the type of bait (e.g. if it is a 'random', 'target' or 'region' bait); if no targets/regions areas have been indicated, all the baits will appear under the category "random", as in the _hello_baits_ example. Other columns in "$baits" are: the start and end position of the bait (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); the counts of each nucleotide type (no_A; no_T; no_G; no_C), the unknown bases (no_UNK), the counts of AT (no_AT) or GC (no_GC) and the percentage of GC content (pGC).
+The column bait_type refers to the type of bait (e.g. if it is a 'random', 'target' or 'region' bait); if no targets/regions areas have been indicated, all the baits will appear under the category 'random', as in the _hello_baits_ example. Other columns in '$baits' are: the start and end position of the bait (in base pairs; i.e. bait_start and bait_stop); the length of the bait (bait_seq_size); the counts of each nucleotide type (no_A; no_T; no_G; no_C), the unknown bases (no_UNK), the counts of AT (no_AT) or GC (no_GC) and the percentage of GC content (pGC).
 
 The '$excluded_baits' part of the output will contain sequences that have been filtered out as part of the filtering criteria in the command. For instance, here _supeRbaits_ will store sequences that have lower or higher content of GC bases than we have specified to _supeRbaits_ under the _gc_ argument. See the following section for more information. In the _hello_baits_ example, this part of the output is empty, as we did not specify to _supeRbaits_ what we wanted the _GC_ filter (the _gc_ argument was not used) so all baits were stored under '$baits'.
 
@@ -85,7 +85,7 @@ Under '$input.summary' it is possible to recall the information from the run and
 
 ## Filtering for GC content
 
-The '$excluded_baits' part of the output will contain, for example, sequences that have lower or higher content of GC bases than what we want our baits to have. We can specify the GC contents under the option "gc" within the _do_baits()_ function in _supeRbaits_. For instance, if we want to generate baits with a GC content between 35% and 55%, we would indicate this in _supeRbaits_ by:
+The '$excluded_baits' part of the output will contain, for example, sequences that have lower or higher content of GC bases than what we want our baits to have. We can specify the GC contents under the 'gc' argument within the _do_baits()_ function in _supeRbaits_. For instance, if we want to generate baits with a GC content between 35% and 55%, we would indicate this in _supeRbaits_ by:
 ```
 baits_ex1 <- do_baits(n=1000, size=100, database = "example_data/ICSASG_v2_tutorial.fa", gc = c(0.35, 0.55))
 ```
