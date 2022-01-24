@@ -232,7 +232,7 @@ For instance, the user could run _blast_baits_ using default parameters with the
 ```
 baits_ex9_blasted <- blast_baits(baits_ex9)
 ```
-The baits generated in _baits_ex9_ have now been blasted against the same database that it was used to generate them in _baits_ex9_. Using the same reference is the default option in _blast_baits(); if you want to blast the baits against other database you should specify it to _supeRbaits_ using the argument _db_ in _blast_baits()_.
+The baits generated in _baits_ex9_ have now been blasted against the same database that it was used to generate them in _baits_ex9_. Using the same reference is the default option in _blast_baits()_; if you want to blast the baits against other database you should specify it to _supeRbaits_ using the argument _db_ in _blast_baits()_.
 
 Note that _supeRbaits_ is merely an interface for _blast+_, there may appear some messages or warnings when running this function that are related to warnings from _blast+_ itself; examples of messages could be in relation to e.g. the building of the database in _blast+_ (_e.g. "Building a new DB, current time: xxxxx"_). Examples of warnings are written as 'Warning: [blastn]' following some piece of information (_e.g. 'Warning: [blastn] lcl|Query_6587 6587: Warning: Could not calculate ungapped Karlin-Altschul parameters due to an invalid query sequence or its translation. Please verify the query sequence(s) and/or filtering options_'). Despite the warnings, _supeRbaits_ will run unless there is an actual error in _supeRbaits_ itself. To check the warnings, you should refer to them at _blast+_ documentation, so the user can correctly interpret the results. _supeRbaits_ relies on the user to know how to use _blast+_ and to understand its terminology.
 
