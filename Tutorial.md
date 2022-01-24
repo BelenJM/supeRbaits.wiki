@@ -228,7 +228,7 @@ blastn [-h] [-help] [-import_search_strategy filename]
     [-sorthsps sort_hsps] [-max_target_seqs num_sequences]
     [-num_threads int_value] [-mt_mode int_value] [-remote] [-version]
 ```
-For instance, the user could run _blast_baits_ using default parameters with the line of code below, using the output from _baits_ex9_:
+For instance, the user could run _blast_baits()_ using default parameters with the line of code below, using the output from _baits_ex9_:
 ```
 baits_ex9_blasted <- blast_baits(baits_ex9)
 ```
